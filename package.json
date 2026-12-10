@@ -1,0 +1,14 @@
+{
+  "name": "mohamed-ramdan-visuals",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mohamed Ramdan Visuals — Photography Portfolio & Arabic Admin Dashboard",
+  "scripts": {
+    "start": "node server.js",
+    "setup": "node setup.js",
+    "build:css": "npx tailwindcss -i css/input.css -o css/tailwind.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

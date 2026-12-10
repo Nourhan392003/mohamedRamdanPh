@@ -1,0 +1,869 @@
+{
+  "settings": {
+    "siteTitle": "محمد رمضان — Mohamed Ramadan Visuals our",
+    "brandAr": "محمد رمضان",
+    "brandEn": "Visuals",
+    "navCtaText": "احجز جلسة ↗︎",
+    "whatsappNumber": "201147134777",
+    "whatsappDisplay": "+20 11 47134777",
+    "instagramHandle": "@mohamedramdan.ph",
+    "instagramUrl": "https://www.instagram.com/mohamedramdan.ph"
+  },
+  "sections": {
+    "showHero": true,
+    "showStatement": true,
+    "showArchive": true,
+    "showServices": true,
+    "showPrints": true,
+    "showRawEdit": true,
+    "showReels": true,
+    "showPhotographer": true,
+    "showProcess": true,
+    "showMarquee": true,
+    "showBooking": true,
+    "showPackages": true
+  },
+  "hero": {
+    "cornerTag": "Visuals that move stories forward.",
+    "scriptName": "Mohamed Ramdan",
+    "displayTitle": "VISUALS",
+    "scrollPrompt": "انزل بالسكرول ↓",
+    "heroImage": "images/ig/CkjSkdFsWIx_01.jpg",
+    "cameraImage": "images/img_05.webp"
+  },
+  "statement": {
+    "textPart1": "تصوير سينمائي وإنتاج بصري يخلّي الناس  ",
+    "pillImage1": "images/ig/Df3g1opiBPI_01.jpg",
+    "highlightWord": "توقّف السكرول",
+    "textPart2": "وتعيش اللحظة",
+    "pillImage2": "uploads/images/1796923489046_f43106_Ckd8L7xMvMg_04.jpg",
+    "textPart3": "من أول كادر."
+  },
+  "archiveHeader": {
+    "headingMain": "THE",
+    "headingAccent": "Archive",
+    "subtitle": "كل حركة سكرول تقلّب الأرشيف — واضغط على الكادر لفتح الألبوم والفيديو"
+  },
+  "servicesHeader": {
+    "headingMain": "ONE EYE.",
+    "headingAccent": "Every room.",
+    "subtitle": "عدسة واحدة. لكل لحظة."
+  },
+  "albums": [
+    {
+      "id": "alb-01",
+      "code": "01",
+      "cat": "زفاف / جواز",
+      "title": "حفل زفاف — Elham & Waleed",
+      "src": "images/ig/Ckd9oyeMaUt_01.jpg",
+      "album": [
+        "images/ig/Ckd9oyeMaUt_01.jpg",
+        "images/ig/Ckd9oyeMaUt_02.jpg",
+        "images/ig/CkjSkdFsWIx_01.jpg",
+        "images/ig/Ckd8L7xMvMg_01.jpg",
+        "images/ig/Ckd8L7xMvMg_02.jpg",
+        "images/ig/Ckd8L7xMvMg_03.jpg"
+      ],
+      "videoSrc": null,
+      "visible": true
+    },
+    {
+      "id": "alb-02",
+      "code": "02",
+      "cat": "فاشون وبورتريه",
+      "title": "Editorial Fashion & Portraits",
+      "src": "images/ig/Df3g1opiBPI_01.jpg",
+      "album": [
+        "images/ig/Df3g1opiBPI_01.jpg",
+        "images/ig/Df3g1opiBPI_02.jpg",
+        "images/ig/Df3g1opiBPI_03.jpg",
+        "images/ig/Df3g1opiBPI_04.jpg",
+        "images/ig/Df3g1opiBPI_05.jpg",
+        "images/ig/DgDcSJhOm26_01.jpg",
+        "images/ig/Df3fR0PCCga_01.jpg",
+        "images/ig/Df3fR0PCCga_02.jpg",
+        "images/ig/Df3fR0PCCga_03.jpg",
+        "images/ig/Df3fR0PCCga_04.jpg",
+        "images/ig/Df3fR0PCCga_05.jpg",
+        "images/ig/Df3fR0PCCga_06.jpg",
+        "images/ig/Df3fR0PCCga_07.jpg",
+        "images/ig/Df3fR0PCCga_08.jpg",
+        "images/ig/Df3fR0PCCga_09.jpg",
+        "images/ig/Df3fR0PCCga_10.jpg",
+        "images/ig/Df3fR0PCCga_11.jpg",
+        "images/ig/Df3fR0PCCga_12.jpg",
+        "images/ig/Df3fR0PCCga_13.jpg",
+        "images/ig/Df3fR0PCCga_14.jpg",
+        "images/ig/Df3fR0PCCga_15.jpg",
+        "images/ig/Df3fR0PCCga_16.jpg",
+        "images/ig/Df3fR0PCCga_17.jpg",
+        "images/ig/Df3fR0PCCga_18.jpg",
+        "images/ig/Df3fR0PCCga_19.jpg",
+        "images/ig/Df3fR0PCCga_18.jpg"
+      ],
+      "videoSrc": "videos/ig/DgDcSJhOm26.mp4",
+      "visible": true
+    },
+    {
+      "id": "alb-03",
+      "code": "03",
+      "cat": "عيد ميلاد بنات",
+      "title": "سيشن Birthday Queen",
+      "src": "images/ig/Dgfcxh1DZXf_01.jpg",
+      "album": [
+        "images/ig/Dgfcxh1DZXf_01.jpg",
+        "images/ig/Dgfcxh1DZXf_02.jpg",
+        "images/ig/Dgfcxh1DZXf_03.jpg",
+        "images/ig/Dgfcxh1DZXf_04.jpg",
+        "images/ig/Dgfcr1NjQ7X_01.jpg",
+        "images/ig/Dgfcr1NjQ7X_02.jpg",
+        "images/ig/Dgfcr1NjQ7X_03.jpg",
+        "images/ig/DgfcnNHDUyh_01.jpg",
+        "images/ig/DgfcnNHDUyh_02.jpg",
+        "images/ig/DgfcnNHDUyh_03.jpg",
+        "images/ig/DgfcnNHDUyh_04.jpg"
+      ],
+      "videoSrc": "videos/ig/DaImAsQsOVR.mp4",
+      "visible": true
+    },
+    {
+      "id": "alb-04",
+      "code": "04",
+      "cat": "ديزني وأطفال",
+      "title": "عالم ماشا والدب — ديزني",
+      "src": "images/ig/DglG9myjQ2q_01.jpg",
+      "album": [
+        "images/ig/DglG9myjQ2q_01.jpg",
+        "images/ig/DglG9myjQ2q_02.jpg",
+        "images/ig/DglG9myjQ2q_03.jpg",
+        "images/ig/DglG9myjQ2q_04.jpg",
+        "images/ig/DglG9myjQ2q_05.jpg",
+        "images/ig/DglKkj7DY3E_01.jpg",
+        "images/ig/DglKkj7DY3E_02.jpg",
+        "images/ig/DglKkj7DY3E_03.jpg",
+        "images/ig/DglKkj7DY3E_04.jpg",
+        "images/ig/DglKkj7DY3E_05.jpg",
+        "images/ig/DglE4uUDe70_01.jpg",
+        "images/ig/DglE4uUDe70_02.jpg",
+        "images/ig/DglE4uUDe70_03.jpg",
+        "images/ig/DglE4uUDe70_04.jpg",
+        "images/ig/DglE4uUDe70_05.jpg",
+        "images/ig/DglE4uUDe70_06.jpg",
+        "images/ig/DglE4uUDe70_07.jpg",
+        "images/ig/DglE4uUDe70_08.jpg"
+      ],
+      "videoSrc": "videos/ig/DY-zl3Ks7sx.mp4",
+      "visible": true
+    },
+    {
+      "id": "alb-05",
+      "code": "05",
+      "cat": "سيشن بيبي",
+      "title": "بيبي مرسيدس — صغير بس يخطف القلوب",
+      "src": "images/ig/DgVJ04EDu4J_01.jpg",
+      "album": [
+        "images/ig/DgVJ04EDu4J_01.jpg",
+        "images/ig/DgVJ04EDu4J_02.jpg",
+        "images/ig/DgVJ04EDu4J_03.jpg",
+        "images/ig/DgVJ7nCDvlE_01.jpg",
+        "images/ig/DgVJ7nCDvlE_02.jpg",
+        "images/ig/DgVJ7nCDvlE_03.jpg",
+        "images/ig/DgVKAVODrKt_01.jpg",
+        "images/ig/DgVKAVODrKt_02.jpg"
+      ],
+      "videoSrc": "videos/ig/DXg7Yo-jNE5.mp4",
+      "visible": true
+    },
+    {
+      "id": "alb-06",
+      "code": "06",
+      "cat": "باتمان",
+      "title": "عيد ميلاد باتمان — Hello 2",
+      "src": "images/ig/DgDylgqDs6A_01.jpg",
+      "album": [
+        "images/ig/DgDylgqDs6A_01.jpg",
+        "images/ig/DgDylgqDs6A_02.jpg",
+        "images/ig/DgDyif7joAY_01.jpg",
+        "images/ig/DgDyif7joAY_02.jpg",
+        "images/ig/DgDyif7joAY_03.jpg",
+        "images/ig/DgDyif7joAY_04.jpg",
+        "images/ig/DgDycBDDkmF_01.jpg",
+        "images/ig/DgDycBDDkmF_02.jpg",
+        "images/ig/DgDycBDDkmF_03.jpg",
+        "images/ig/DgDycBDDkmF_04.jpg"
+      ],
+      "videoSrc": null,
+      "visible": true
+    },
+    {
+      "id": "alb-07",
+      "code": "07",
+      "cat": "كاوبوي",
+      "title": "سيشن كاوبوي — Cowboy 2",
+      "src": "images/ig/DfvCz2xDVAB_01.jpg",
+      "album": [
+        "images/ig/DfvCz2xDVAB_01.jpg",
+        "images/ig/DfvCz2xDVAB_02.jpg",
+        "images/ig/DfvCtdfjYZw_01.jpg",
+        "images/ig/DfvCtdfjYZw_02.jpg",
+        "images/ig/DfvCtdfjYZw_03.jpg",
+        "images/ig/DfvCtdfjYZw_04.jpg",
+        "images/ig/DfvCn2HEST6_01.jpg",
+        "images/ig/DfvCn2HEST6_02.jpg",
+        "images/ig/DfvCn2HEST6_03.jpg",
+        "images/ig/DfvCn2HEST6_04.jpg"
+      ],
+      "videoSrc": null,
+      "visible": true
+    },
+    {
+      "id": "alb-08",
+      "code": "08",
+      "cat": "سبايدر مان",
+      "title": "عيد ميلاد سبايدر مان — 4",
+      "src": "images/ig/DfSTFovDtD7_01.jpg",
+      "album": [
+        "images/ig/DfSTFovDtD7_01.jpg",
+        "images/ig/DfSTFovDtD7_02.jpg",
+        "images/ig/DfSTFovDtD7_03.jpg",
+        "images/ig/DfSS88VjqM9_01.jpg",
+        "images/ig/DfSS88VjqM9_02.jpg",
+        "images/ig/DfSS88VjqM9_03.jpg",
+        "images/ig/DfSSvAFDmjK_01.jpg",
+        "images/ig/DfSSvAFDmjK_02.jpg",
+        "images/ig/DfSSvAFDmjK_03.jpg"
+      ],
+      "videoSrc": null,
+      "visible": true
+    }
+  ],
+  "prints": {
+    "headingMain": "PICK A",
+    "headingAccent": "print.",
+    "subtitle": "انزل لتنظيم الصور — واضغط على أي صورة لتشغيل الفيديو الخاص بها",
+    "items": [
+      {
+        "id": "DgDcSJhOm26",
+        "title": "سيشن استوديو وريلز",
+        "cat": "فاشون وبورتريه",
+        "views": "603 مشاهدة",
+        "thumb": "images/ig/DgDcSJhOm26_01.jpg",
+        "video": "videos/ig/DgDcSJhOm26.mp4",
+        "startX": "12%",
+        "startY": "26%",
+        "startRot": "-16deg",
+        "endRot": "-4deg",
+        "visible": true
+      },
+      {
+        "id": "DbLTTXDsNKF",
+        "title": "From Kuwait To Egypt — أتيليه",
+        "cat": "فاشون وبورتريه",
+        "views": "2.1K مشاهدة",
+        "thumb": "images/ig/reels/DbLTTXDsNKF.jpg",
+        "video": "videos/ig/DbLTTXDsNKF.mp4",
+        "startX": "27%",
+        "startY": "62%",
+        "startRot": "12deg",
+        "endRot": "3deg",
+        "visible": true
+      },
+      {
+        "id": "DaImAsQsOVR",
+        "title": "Pinky — سيشن عيد ميلاد",
+        "cat": "أعياد ميلاد",
+        "views": "3.8K مشاهدة",
+        "thumb": "images/ig/reels/DaImAsQsOVR.jpg",
+        "video": "videos/ig/DaImAsQsOVR.mp4",
+        "startX": "40%",
+        "startY": "20%",
+        "startRot": "-9deg",
+        "endRot": "-3deg",
+        "visible": true
+      },
+      {
+        "id": "DdHlmxNOMlI",
+        "title": "عيد ميلاد بأجواء ريفية",
+        "cat": "أعياد ميلاد",
+        "views": "1.8K مشاهدة",
+        "thumb": "images/ig/reels/DdHlmxNOMlI.jpg",
+        "video": "videos/ig/DdHlmxNOMlI.mp4",
+        "startX": "55%",
+        "startY": "74%",
+        "startRot": "14deg",
+        "endRot": "4deg",
+        "visible": true
+      },
+      {
+        "id": "DZfTB9yMLZr",
+        "title": "كواليس التصوير — Funny's",
+        "cat": "كواليس وعروض",
+        "views": "5.3K مشاهدة",
+        "thumb": "images/ig/reels/DZfTB9yMLZr.jpg",
+        "video": "videos/ig/DZfTB9yMLZr.mp4",
+        "startX": "70%",
+        "startY": "24%",
+        "startRot": "-13deg",
+        "endRot": "-2deg",
+        "visible": true
+      },
+      {
+        "id": "DY-zl3Ks7sx",
+        "title": "تخرج KG 2",
+        "cat": "عائلات وأطفال",
+        "views": "1.6K مشاهدة",
+        "thumb": "images/ig/reels/DY-zl3Ks7sx.jpg",
+        "video": "videos/ig/DY-zl3Ks7sx.mp4",
+        "startX": "86%",
+        "startY": "66%",
+        "startRot": "11deg",
+        "endRot": "5deg",
+        "visible": true
+      },
+      {
+        "id": "De19qslO7gV",
+        "title": "Genral — بورتريه رجالي",
+        "cat": "فاشون وبورتريه",
+        "views": "2.1K مشاهدة",
+        "thumb": "images/ig/reels/De19qslO7gV.jpg",
+        "video": "videos/ig/De19qslO7gV.mp4",
+        "startX": "18%",
+        "startY": "78%",
+        "startRot": "15deg",
+        "endRot": "3deg",
+        "visible": true
+      },
+      {
+        "id": "DcrdJgLubA8",
+        "title": "Keeping it Cute",
+        "cat": "فاشون وبورتريه",
+        "views": "2.7K مشاهدة",
+        "thumb": "images/ig/reels/DcrdJgLubA8.jpg",
+        "video": "videos/ig/DcrdJgLubA8.mp4",
+        "startX": "34%",
+        "startY": "48%",
+        "startRot": "-12deg",
+        "endRot": "-4deg",
+        "visible": true
+      },
+      {
+        "id": "DcjbTIFuTiR",
+        "title": "بورتريه — أهل المغرب",
+        "cat": "فاشون وبورتريه",
+        "views": "1.2K مشاهدة",
+        "thumb": "images/ig/reels/DcjbTIFuTiR.jpg",
+        "video": "videos/ig/DcjbTIFuTiR.mp4",
+        "startX": "50%",
+        "startY": "34%",
+        "startRot": "9deg",
+        "endRot": "2deg",
+        "visible": true
+      },
+      {
+        "id": "DcUOv89uS9Q",
+        "title": "On Fire — ديكور Black Bow",
+        "cat": "كواليس وعروض",
+        "views": "1.1K مشاهدة",
+        "thumb": "images/ig/reels/DcUOv89uS9Q.jpg",
+        "video": "videos/ig/DcUOv89uS9Q.mp4",
+        "startX": "66%",
+        "startY": "72%",
+        "startRot": "-15deg",
+        "endRot": "-3deg",
+        "visible": true
+      },
+      {
+        "id": "DduiZ-5gf4s",
+        "title": "أجواء عائلية دافئة",
+        "cat": "عائلات وأطفال",
+        "views": "1.8M مشاهدة",
+        "thumb": "images/ig/reels/DduiZ-5gf4s.jpg",
+        "video": "videos/ig/DduiZ-5gf4s.mp4",
+        "startX": "78%",
+        "startY": "42%",
+        "startRot": "13deg",
+        "endRot": "4deg",
+        "visible": true
+      },
+      {
+        "id": "Dai2MQju0qg",
+        "title": "Go Go Go — بورتريه",
+        "cat": "فاشون وبورتريه",
+        "views": "3.6K مشاهدة",
+        "thumb": "images/ig/reels/Dai2MQju0qg.jpg",
+        "video": "videos/ig/Dai2MQju0qg.mp4",
+        "startX": "88%",
+        "startY": "22%",
+        "startRot": "-10deg",
+        "endRot": "-3deg",
+        "visible": true
+      }
+    ]
+  },
+  "rawEdit": {
+    "headingMain": "RAW IS JUST",
+    "headingAccent": "the start.",
+    "rawLabel": "RAW",
+    "finalLabel": "FINAL GRADE",
+    "defaultIndex": 5
+  },
+  "reelsSection": {
+    "eyebrow": "INSTAGRAM REELS",
+    "headingMain": "REELS &",
+    "headingAccent": "cinema.",
+    "subtitle": "أحدث الفيديوهات من صفحة الإنستجرام — اضغط على أي ريلز لتشغيله بجودة عالية",
+    "categories": [
+      "فاشون وبورتريه",
+      "أعياد ميلاد",
+      "عائلات وأطفال",
+      "كواليس وعروض"
+    ],
+    "items": [
+      {
+        "id": "DgDcSJhOm26",
+        "code": "DgDcSJhOm26",
+        "cat": "فاشون وبورتريه",
+        "title": "سيشن استوديو وريلز",
+        "views": "603 مشاهدة",
+        "thumb": "images/ig/reels/DgDcSJhOm26.jpg",
+        "video": "videos/ig/DgDcSJhOm26.mp4",
+        "visible": true
+      },
+      {
+        "id": "DZsR4FiMGnH",
+        "code": "DZsR4FiMGnH",
+        "cat": "فاشون وبورتريه",
+        "title": "Beauty & Makeup Shoot",
+        "views": "60.2K مشاهدة",
+        "thumb": "images/ig/reels/DZsR4FiMGnH.jpg",
+        "video": "videos/ig/DZsR4FiMGnH.mp4",
+        "visible": true
+      },
+      {
+        "id": "DduiZ-5gf4s",
+        "code": "DduiZ-5gf4s",
+        "cat": "عائلات وأطفال",
+        "title": "أجواء عائلية دافئة",
+        "views": "1.8M مشاهدة",
+        "thumb": "images/ig/reels/DduiZ-5gf4s.jpg",
+        "video": "videos/ig/DduiZ-5gf4s.mp4",
+        "visible": true
+      },
+      {
+        "id": "DXg7Yo-jNE5",
+        "code": "DXg7Yo-jNE5",
+        "cat": "عائلات وأطفال",
+        "title": "Waiting For Baby — سيشن حمل",
+        "views": "9.1K مشاهدة",
+        "thumb": "images/ig/reels/DXg7Yo-jNE5.jpg",
+        "video": "videos/ig/DXg7Yo-jNE5.mp4",
+        "visible": true
+      },
+      {
+        "id": "DYpvKKSunBp",
+        "code": "DYpvKKSunBp",
+        "cat": "فاشون وبورتريه",
+        "title": "جلسة فاشون — Goo Gooo",
+        "views": "5.4K مشاهدة",
+        "thumb": "images/ig/reels/DYpvKKSunBp.jpg",
+        "video": "videos/ig/DYpvKKSunBp.mp4",
+        "visible": true
+      },
+      {
+        "id": "DZfTB9yMLZr",
+        "code": "DZfTB9yMLZr",
+        "cat": "كواليس وعروض",
+        "title": "كواليس التصوير — Funny's",
+        "views": "5.3K مشاهدة",
+        "thumb": "images/ig/reels/DZfTB9yMLZr.jpg",
+        "video": "videos/ig/DZfTB9yMLZr.mp4",
+        "visible": true
+      },
+      {
+        "id": "Ddun3DWMc5P",
+        "code": "Ddun3DWMc5P",
+        "cat": "فاشون وبورتريه",
+        "title": "بورتريه سينمائي",
+        "views": "4K مشاهدة",
+        "thumb": "images/ig/reels/Ddun3DWMc5P.jpg",
+        "video": "videos/ig/Ddun3DWMc5P.mp4",
+        "visible": true
+      },
+      {
+        "id": "DaImAsQsOVR",
+        "code": "DaImAsQsOVR",
+        "cat": "أعياد ميلاد",
+        "title": "Pinky — سيشن عيد ميلاد",
+        "views": "3.8K مشاهدة",
+        "thumb": "images/ig/reels/DaImAsQsOVR.jpg",
+        "video": "videos/ig/DaImAsQsOVR.mp4",
+        "visible": true
+      },
+      {
+        "id": "Dai2MQju0qg",
+        "code": "Dai2MQju0qg",
+        "cat": "فاشون وبورتريه",
+        "title": "Go Go Go — بورتريه",
+        "views": "3.6K مشاهدة",
+        "thumb": "images/ig/reels/Dai2MQju0qg.jpg",
+        "video": "videos/ig/Dai2MQju0qg.mp4",
+        "visible": true
+      },
+      {
+        "id": "DcrdJgLubA8",
+        "code": "DcrdJgLubA8",
+        "cat": "فاشون وبورتريه",
+        "title": "Keeping it Cute",
+        "views": "2.7K مشاهدة",
+        "thumb": "images/ig/reels/DcrdJgLubA8.jpg",
+        "video": "videos/ig/DcrdJgLubA8.mp4",
+        "visible": true
+      },
+      {
+        "id": "De19qslO7gV",
+        "code": "De19qslO7gV",
+        "cat": "فاشون وبورتريه",
+        "title": "Genral — بورتريه رجالي",
+        "views": "2.1K مشاهدة",
+        "thumb": "images/ig/reels/De19qslO7gV.jpg",
+        "video": "videos/ig/De19qslO7gV.mp4",
+        "visible": true
+      },
+      {
+        "id": "DbLTTXDsNKF",
+        "code": "DbLTTXDsNKF",
+        "cat": "فاشون وبورتريه",
+        "title": "From Kuwait To Egypt — أتيليه",
+        "views": "2.1K مشاهدة",
+        "thumb": "images/ig/reels/DbLTTXDsNKF.jpg",
+        "video": "videos/ig/DbLTTXDsNKF.mp4",
+        "visible": true
+      },
+      {
+        "id": "DYIHTALMx8S",
+        "code": "DYIHTALMx8S",
+        "cat": "فاشون وبورتريه",
+        "title": "Studio Portrait",
+        "views": "1.9K مشاهدة",
+        "thumb": "images/ig/reels/DYIHTALMx8S.jpg",
+        "video": "videos/ig/DYIHTALMx8S.mp4",
+        "visible": true
+      },
+      {
+        "id": "DW1sB06DGGh",
+        "code": "DW1sB06DGGh",
+        "cat": "أعياد ميلاد",
+        "title": "Happy Birthday Alaa",
+        "views": "1.8K مشاهدة",
+        "thumb": "images/ig/reels/DW1sB06DGGh.jpg",
+        "video": "videos/ig/DW1sB06DGGh.mp4",
+        "visible": true
+      },
+      {
+        "id": "DdHlmxNOMlI",
+        "code": "DdHlmxNOMlI",
+        "cat": "أعياد ميلاد",
+        "title": "عيد ميلاد بأجواء ريفية",
+        "views": "1.8K مشاهدة",
+        "thumb": "images/ig/reels/DdHlmxNOMlI.jpg",
+        "video": "videos/ig/DdHlmxNOMlI.mp4",
+        "visible": true
+      },
+      {
+        "id": "DZdcBL5uiPS",
+        "code": "DZdcBL5uiPS",
+        "cat": "عائلات وأطفال",
+        "title": "سيشن يونس",
+        "views": "1.8K مشاهدة",
+        "thumb": "images/ig/reels/DZdcBL5uiPS.jpg",
+        "video": "videos/ig/DZdcBL5uiPS.mp4",
+        "visible": true
+      },
+      {
+        "id": "DdwX--Gz3YN",
+        "code": "DdwX--Gz3YN",
+        "cat": "عائلات وأطفال",
+        "title": "جلسات عائلية وزوجية",
+        "views": "1.6K مشاهدة",
+        "thumb": "images/ig/reels/DdwX--Gz3YN.jpg",
+        "video": "videos/ig/DdwX--Gz3YN.mp4",
+        "visible": true
+      },
+      {
+        "id": "DY-zl3Ks7sx",
+        "code": "DY-zl3Ks7sx",
+        "cat": "عائلات وأطفال",
+        "title": "تخرج KG 2",
+        "views": "1.6K مشاهدة",
+        "thumb": "images/ig/reels/DY-zl3Ks7sx.jpg",
+        "video": "videos/ig/DY-zl3Ks7sx.mp4",
+        "visible": true
+      },
+      {
+        "id": "DceC0BHMj7K",
+        "code": "DceC0BHMj7K",
+        "cat": "فاشون وبورتريه",
+        "title": "New Brand — جلسة أزياء",
+        "views": "1.3K مشاهدة",
+        "thumb": "images/ig/reels/DceC0BHMj7K.jpg",
+        "video": "videos/ig/DceC0BHMj7K.mp4",
+        "visible": true
+      },
+      {
+        "id": "DYXuJ38uJz2",
+        "code": "DYXuJ38uJz2",
+        "cat": "فاشون وبورتريه",
+        "title": "OMG — بورتريه استوديو",
+        "views": "1.3K مشاهدة",
+        "thumb": "images/ig/reels/DYXuJ38uJz2.jpg",
+        "video": "videos/ig/DYXuJ38uJz2.mp4",
+        "visible": true
+      },
+      {
+        "id": "DWhZUV0jpQE",
+        "code": "DWhZUV0jpQE",
+        "cat": "فاشون وبورتريه",
+        "title": "باشا — لولي هاني",
+        "views": "1.3K مشاهدة",
+        "thumb": "images/ig/reels/DWhZUV0jpQE.jpg",
+        "video": "videos/ig/DWhZUV0jpQE.mp4",
+        "visible": true
+      },
+      {
+        "id": "DZI-TstMYtw",
+        "code": "DZI-TstMYtw",
+        "cat": "أعياد ميلاد",
+        "title": "Pinky Studio",
+        "views": "1.3K مشاهدة",
+        "thumb": "images/ig/reels/DZI-TstMYtw.jpg",
+        "video": "videos/ig/DZI-TstMYtw.mp4",
+        "visible": true
+      },
+      {
+        "id": "DcjbTIFuTiR",
+        "code": "DcjbTIFuTiR",
+        "cat": "فاشون وبورتريه",
+        "title": "بورتريه — أهل المغرب",
+        "views": "1.2K مشاهدة",
+        "thumb": "images/ig/reels/DcjbTIFuTiR.jpg",
+        "video": "videos/ig/DcjbTIFuTiR.mp4",
+        "visible": true
+      },
+      {
+        "id": "DZ-z0jmOtiO",
+        "code": "DZ-z0jmOtiO",
+        "cat": "كواليس وعروض",
+        "title": "Tomorrow — تشويقي",
+        "views": "1.2K مشاهدة",
+        "thumb": "images/ig/reels/DZ-z0jmOtiO.jpg",
+        "video": "videos/ig/DZ-z0jmOtiO.mp4",
+        "visible": true
+      },
+      {
+        "id": "DXrZ8dBDMpF",
+        "code": "DXrZ8dBDMpF",
+        "cat": "أعياد ميلاد",
+        "title": "Happy Birthday — د. ميادة",
+        "views": "1.2K مشاهدة",
+        "thumb": "images/ig/reels/DXrZ8dBDMpF.jpg",
+        "video": "videos/ig/DXrZ8dBDMpF.mp4",
+        "visible": true
+      },
+      {
+        "id": "DcUOv89uS9Q",
+        "code": "DcUOv89uS9Q",
+        "cat": "كواليس وعروض",
+        "title": "On Fire — ديكور Black Bow",
+        "views": "1.1K مشاهدة",
+        "thumb": "images/ig/reels/DcUOv89uS9Q.jpg",
+        "video": "videos/ig/DcUOv89uS9Q.mp4",
+        "visible": true
+      },
+      {
+        "id": "DWhZLVnjvjL",
+        "code": "DWhZLVnjvjL",
+        "cat": "كواليس وعروض",
+        "title": "عرض الاستوديو 30%",
+        "views": "1.1K مشاهدة",
+        "thumb": "images/ig/reels/DWhZLVnjvjL.jpg",
+        "video": "videos/ig/DWhZLVnjvjL.mp4",
+        "visible": true
+      },
+      {
+        "id": "DeCiZ_fOvIS",
+        "code": "DeCiZ_fOvIS",
+        "cat": "أعياد ميلاد",
+        "title": "Happy Birthday — دينا مكي",
+        "views": "1.1K مشاهدة",
+        "thumb": "images/ig/reels/DeCiZ_fOvIS.jpg",
+        "video": "videos/ig/DeCiZ_fOvIS.mp4",
+        "visible": true
+      },
+      {
+        "id": "DXVOyRtjLDy",
+        "code": "DXVOyRtjLDy",
+        "cat": "فاشون وبورتريه",
+        "title": "Fantastic — بورتريه",
+        "views": "806 مشاهدة",
+        "thumb": "images/ig/reels/DXVOyRtjLDy.jpg",
+        "video": "videos/ig/DXVOyRtjLDy.mp4",
+        "visible": true
+      },
+      {
+        "id": "DehkRyQOggq",
+        "code": "DehkRyQOggq",
+        "cat": "عائلات وأطفال",
+        "title": "Mermaid — سيشن حورية البحر",
+        "views": "404 مشاهدة",
+        "thumb": "images/ig/reels/DehkRyQOggq.jpg",
+        "video": "videos/ig/DehkRyQOggq.mp4",
+        "visible": true
+      }
+    ]
+  },
+  "photographer": {
+    "image": "images/img_07.jpg",
+    "eyebrow": "MOHAMED RAMDAN PH PRESENTS",
+    "headlineLine1": "مش بس بنصوّر المكان.",
+    "headlineAccent": "إحنا بنملاه حياة.",
+    "pillars": [
+      {
+        "num": "01",
+        "title": "Open Studio",
+        "desc": "جلسات تصوير خاصة بإضاءة استوديو احترافية وتوجيه كامل للوضعيات.",
+        "ctaText": "احجز جلستك ←",
+        "ctaHref": "#booking"
+      },
+      {
+        "num": "02",
+        "title": "Wedding Cinema",
+        "desc": "توثيق سينمائي ليوم الفرح بالكامل من أول التحضيرات لآخر رقصة.",
+        "ctaText": "",
+        "ctaHref": ""
+      },
+      {
+        "num": "03",
+        "title": "Editorial Portraits",
+        "desc": "بورتريهات فنية بألوان الـ 35mm تبرز الشخصية والتفاصيل بأرقى شكل.",
+        "ctaText": "",
+        "ctaHref": ""
+      },
+      {
+        "num": "04",
+        "title": "VIP Events",
+        "desc": "تغطية الاحتفالات الكبرى والفعاليات الخاصة بفريق تصوير متكامل.",
+        "ctaText": "",
+        "ctaHref": ""
+      }
+    ]
+  },
+  "process": {
+    "headingMain": "FROM IDEA",
+    "headingAccent": "to impact.",
+    "steps": [
+      {
+        "badge": "01 / التخطيط",
+        "title": "فهم قصتك",
+        "desc": "بنتفق على أسلوب التصوير، الإضاءة، وأهم اللحظات اللي بتهمك قبل يوم الفرح."
+      },
+      {
+        "badge": "02 / التصوير",
+        "title": "التقاط بدون تصنّع",
+        "desc": "عدسة سينمائية هادئة توثّق مشاعرك الحقيقية بأعلى دقة وأجمل زوايا."
+      },
+      {
+        "badge": "03 / التسليم",
+        "title": "معالجة وألبوم خالد",
+        "desc": "ألوان سينمائية خاصة وفيديوهات ريلز جاهزة للعرض بأعلى جودة."
+      }
+    ],
+    "marqueeItems": [
+      "MOHAMED RAMDAN PH",
+      "WEDDING CINEMA",
+      "EDITORIAL PORTRAITS",
+      "35MM STORYTELLING"
+    ]
+  },
+  "booking": {
+    "headingLine1": "LET'S CREATE",
+    "headingLine2": "SOMETHING",
+    "headingAccent": "that moves.",
+    "description": "احجز جلسة التصوير أو تغطية الفرح مع محمد رمضان. اكتب تفاصيل يومك وهنرد عليك بكل التفاصيل.",
+    "sessionTypes": [
+      "جواز / زفاف كامل (صور + فيديو)",
+      "فاشون وبورتريه",
+      "سيشن عيد ميلاد / أطفال",
+      "ديزني وشخصيات كارتونية",
+      "كتب كتاب / خطوبة"
+    ],
+    "submitText": "إرسال عبر واتساب ←",
+    "successTitle": "✓ جاهز للإرسال على الواتساب",
+    "successDesc": "تم تجهيز بيانات حجزك — لو ما فتحش واتساب تلقائياً اضغط الزر بالأسفل."
+  },
+  "footer": {
+    "scriptName": "Mohamed Ramdan",
+    "displayTitle": "VISUALS",
+    "copyright": "© 2026 Mohamed Ramdan Visuals — جميع الحقوق محفوظة"
+  },
+  "packagesHeader": {
+    "eyebrow": "باقات التصوير",
+    "headingMain": "PACKAGES &",
+    "headingAccent": "pricing.",
+    "subtitle": "اختار الباقة المناسبة ليك — وكل باقة نقدر نظبطها على مقاسك."
+  },
+  "packages": [
+    {
+      "id": "pkg-01",
+      "name": "الباقة الأساسية",
+      "price": "",
+      "currency": "",
+      "badge": "",
+      "features": [
+        "جلسة تصوير ساعة واحدة",
+        "20 صورة معدّلة",
+        "مكان واحد للتصوير",
+        "تسليم خلال 5 أيام"
+      ],
+      "ctaText": "احجز الباقة",
+      "ctaHref": "#booking",
+      "visible": true,
+      "highlight": false
+    },
+    {
+      "id": "pkg-02",
+      "name": "الباقة المميزة",
+      "price": "",
+      "currency": "",
+      "badge": "الأكثر طلباً",
+      "features": [
+        "جلسة تصوير 3 ساعات",
+        "50 صورة معدّلة",
+        "مكانين للتصوير",
+        "فيديو ريلز قصير",
+        "تسليم خلال 3 أيام"
+      ],
+      "ctaText": "احجز الباقة",
+      "ctaHref": "#booking",
+      "visible": true,
+      "highlight": true
+    },
+    {
+      "id": "pkg-03",
+      "name": "باقة الأفراح الكاملة",
+      "price": "",
+      "currency": "",
+      "badge": "",
+      "features": [
+        "تغطية كامل يوم الفرح",
+        "صور + فيديو سينمائي",
+        "ألبوم مطبوع فاخر",
+        "مصوّر + مساعد",
+        "تسليم خلال 7 أيام"
+      ],
+      "ctaText": "احجز الباقة",
+      "ctaHref": "#booking",
+      "visible": true,
+      "highlight": false
+    }
+  ]
+}
