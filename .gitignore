@@ -3,7 +3,6 @@ data/auth.json
 data/site-data.json
 data/backups/
 uploads/
-videos/
 .env
 .DS_Store
 Thumbs.db
