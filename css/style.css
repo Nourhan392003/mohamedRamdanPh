@@ -340,7 +340,7 @@
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; object-position: center top;
 }
-.cinema-strip .vid { opacity: 0; transition: opacity 0.35s ease; background: #000; }
+.cinema-strip .vid { opacity: 0; transition: opacity 0.35s ease; background: #000; object-fit: contain; }
 .cinema-strip .reel.is-active .vid.is-live { opacity: 1; }
 .cinema-strip .shade {
   position: absolute; inset: 0;

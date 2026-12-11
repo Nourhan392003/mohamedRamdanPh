@@ -20,6 +20,7 @@ export function initReels(ctx) {
   let items = [];
   let current = -1;
   let ticking = false;
+  let inView = false;
 
   const pad = (n) => (n < 10 ? "0" : "") + n;
 
@@ -41,6 +42,22 @@ export function initReels(ctx) {
     return card ? card.querySelector(".bar i") : null;
   }
 
+  // الفيديو بيتحمّل بس لما الشريط يبقى ظاهر على الشاشة (توفير داتا)
+  function syncPlayback() {
+    rail.querySelectorAll(".reel").forEach((card, k) => {
+      const vid = videoOf(card);
+      if (!vid) return;
+      if (k === current && inView) {
+        if (!vid.getAttribute("src") && vid.dataset.src) vid.setAttribute("src", vid.dataset.src);
+        const p = vid.play();
+        if (p && p.catch) p.catch(() => {});
+      } else {
+        vid.pause();
+        vid.classList.remove("is-live");
+      }
+    });
+  }
+
   function setActive(idx, opts = {}) {
     if (idx < 0 || idx >= items.length || idx === current) return;
     const previous = current;
@@ -53,9 +70,9 @@ export function initReels(ctx) {
       card.setAttribute("aria-current", on ? "true" : "false");
       const vid = videoOf(card);
       const bar = progressOf(card);
+      if (on) matchRatio(card);
       if (!vid) return;
       if (on) {
-        if (!vid.getAttribute("src") && vid.dataset.src) vid.setAttribute("src", vid.dataset.src);
         if (!vid.dataset.wired) {
           vid.dataset.wired = "1";
           vid.addEventListener("playing", () => vid.classList.add("is-live"));
@@ -64,8 +81,6 @@ export function initReels(ctx) {
             if (vid.duration && b) b.style.width = (vid.currentTime / vid.duration) * 100 + "%";
           });
         }
-        const p = vid.play();
-        if (p && p.catch) p.catch(() => {});
       } else {
         vid.pause();
         vid.classList.remove("is-live");
@@ -80,6 +95,7 @@ export function initReels(ctx) {
     dotsEl.querySelectorAll(".dot").forEach((d, k) => d.classList.toggle("is-on", k === idx));
     countEl.innerHTML = pad(idx + 1) + " <span>/ " + pad(items.length) + "</span>";
     if (!opts.silentScroll) centreOn(idx);
+    syncPlayback();
   }
 
   function centreOn(idx) {
@@ -114,11 +130,12 @@ export function initReels(ctx) {
   }
 
   // نسبة الكارت تتبع مقاس الغلاف الأصلي (مفيش قص ولا تمديد)
-  function matchRatio(card, media) {
+  function matchRatio(card) {
     const frame = card.querySelector(".frame");
-    if (!frame) return;
-    const w = media.naturalWidth || media.videoWidth || 0;
-    const h = media.naturalHeight || media.videoHeight || 0;
+    const thumb = card.querySelector("img.thumb");
+    if (!frame || !thumb || frame.style.aspectRatio) return;
+    const w = thumb.naturalWidth;
+    const h = thumb.naturalHeight;
     if (w > 0 && h > 0) frame.style.aspectRatio = w + " / " + h;
   }
 
@@ -164,8 +181,8 @@ export function initReels(ctx) {
 
     const thumb = card.querySelector("img.thumb");
     if (thumb) {
-      if (thumb.complete) matchRatio(card, thumb);
-      else thumb.addEventListener("load", () => matchRatio(card, thumb), { once: true });
+      matchRatio(card);
+      thumb.addEventListener("load", () => matchRatio(card), { once: true });
       thumb.addEventListener("error", () => thumb.remove(), { once: true });
     }
 
@@ -291,6 +308,19 @@ export function initReels(ctx) {
   }
 
   window.addEventListener("resize", () => centreOn(current));
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0].isIntersecting;
+        syncPlayback();
+      },
+      { threshold: 0.25 }
+    );
+    io.observe(rail);
+  } else {
+    inView = true;
+  }
 
   return { renderReels };
 }
