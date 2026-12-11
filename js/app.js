@@ -420,9 +420,9 @@
       card.innerHTML = `
         <img src="${esc(item.src)}" alt="" class="w-full h-full object-cover object-top" />
         <div class="arc-card-overlay absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent transition-opacity duration-300"></div>
-        <span class="arc-card-badge absolute top-3 left-3 bg-black/75 text-[#ff5e1a] text-[10px] font-mono px-2 py-0.5 rounded-[2px] transition-opacity duration-300">${esc(item.code)}</span>
+        <span class="arc-card-badge absolute top-3 left-3 bg-black/85 text-[#ff5e1a] text-[10px] font-mono px-2 py-0.5 rounded-[2px] transition-opacity duration-300">${esc(item.code)}</span>
         <div class="arc-card-caption absolute bottom-3 right-3 left-3 transition-opacity duration-300">
-          <p class="text-[10px] text-[#ff5e1a] font-bold">${esc(item.cat)} • ${countNum} صورة</p>
+          <p class="inline-block bg-black/75 text-[10px] text-[#ff5e1a] font-bold px-1.5 py-0.5 rounded-[2px]">${esc(item.cat)} • ${countNum} صورة</p>
           <p class="text-base font-extrabold text-white">${esc(item.title)}</p>
         </div>
       `;
@@ -645,7 +645,7 @@
           <img src="${esc(item.thumb)}" alt="" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-end justify-between p-2">
             <p class="text-[10px] font-bold text-white truncate">${esc(item.title)}</p>
-            <span class="w-5 h-5 rounded-full bg-[#ff5e1a] text-black flex items-center justify-center shrink-0 shadow">${PLAY_ICON_SVG}</span>
+            <span class="w-6 h-6 rounded-full bg-[#ff5e1a] text-black flex items-center justify-center shrink-0 shadow">${PLAY_ICON_SVG}</span>
           </div>
         </div>
       `;
@@ -852,7 +852,7 @@
           <div class="absolute inset-0 bg-black/40 flex items-end p-1.5">
             <span class="text-[10px] font-bold text-white truncate">${esc(r.title)}</span>
           </div>
-          <span class="absolute top-1.5 left-1.5 w-5 h-5 rounded-full bg-[#ff5e1a] text-black flex items-center justify-center">${PLAY_ICON_SVG}</span>
+          <span class="absolute top-1.5 left-1.5 w-6 h-6 rounded-full bg-[#ff5e1a] text-black flex items-center justify-center">${PLAY_ICON_SVG}</span>
         `;
         b.addEventListener("click", () => showReelVideo(idx));
         albThumbs.appendChild(b);
