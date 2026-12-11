@@ -10,6 +10,11 @@
       .replace(/'/g, "&#39;");
   };
 
+  // بناء <img> بنسخ مصغّرة (بترجع <img> عادي لو الصورة مش من صور الموقع)
+  const imgTag = (opts) => (window.MRUtil && window.MRUtil.imgTag)
+    ? window.MRUtil.imgTag(opts)
+    : `<img src="${esc(opts.src || "")}" alt="${esc(opts.alt || "")}"${opts.cls ? ` class="${opts.cls}"` : ""}${opts.lazy ? ' loading="lazy"' : ""} />`;
+
   // فحص بروتوكول الرابط — يمنع javascript: و data: وغيرها (حماية من XSS)
   function safeUrl(raw, fallback = "#") {
     const v = String(raw ?? "").trim();
@@ -32,9 +37,25 @@
     if (el && text !== undefined && text !== null) el.textContent = text;
   }
 
+  // عرض الصورة المتوقع لكل عنصر — بيستخدمه المتصفح يختار نسخة مصغّرة مناسبة
+  const IMG_SIZES = {
+    "rear-camera-img": "(max-width: 1024px) 90vw, 720px",
+    "hero-bg-img": "100vw",
+    "lcd-inner-img": "40vw",
+    "stmt-pill1": "(max-width: 768px) 50vw, 420px",
+    "stmt-pill2": "(max-width: 768px) 50vw, 420px",
+    "ph-img": "(max-width: 768px) 100vw, 480px",
+    "room-preview-img": "(max-width: 1024px) 100vw, 520px",
+    "ba-after": "100vw",
+    "ba-before": "100vw",
+    "alb-main-img": "100vw",
+  };
+
   function setImg(id, src) {
     const el = document.getElementById(id);
-    if (el && src) el.src = src;
+    if (!el || !src) return;
+    if (window.MRUtil && window.MRUtil.setImgEl) window.MRUtil.setImgEl(el, src, IMG_SIZES[id]);
+    else el.src = src;
   }
 
   function debounce(fn, delay = 150) {
@@ -418,7 +439,7 @@
 
       const countNum = (item.album && item.album.length) || 1;
       card.innerHTML = `
-        <img src="${esc(item.src)}" alt="" class="w-full h-full object-cover object-top" />
+        ${imgTag({ src: item.src, alt: "", cls: "w-full h-full object-cover object-top", sizes: "(max-width: 640px) 62vw, 360px" })}
         <div class="arc-card-overlay absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent transition-opacity duration-300"></div>
         <span class="arc-card-badge absolute top-3 left-3 bg-black/85 text-[#ff5e1a] text-[10px] font-mono px-2 py-0.5 rounded-[2px] transition-opacity duration-300">${esc(item.code)}</span>
         <div class="arc-card-caption absolute bottom-3 right-3 left-3 transition-opacity duration-300">
@@ -549,7 +570,7 @@
     activeRoomIdx = Math.min(ITEMS.length - 1, Math.max(0, idx));
     const item = ITEMS[activeRoomIdx];
     roomPreviewImg.style.opacity = "0.35";
-    roomPreviewImg.src = item.src;
+    setImg("room-preview-img", item.src);
     const imgReady = () => { roomPreviewImg.style.opacity = "1"; };
     if (roomPreviewImg.complete) imgReady();
     else roomPreviewImg.onload = imgReady;
@@ -642,7 +663,7 @@
       p.style.zIndex = 10 + idx;
       p.innerHTML = `
         <div class="relative aspect-[1/1.05] overflow-hidden bg-black">
-          <img src="${esc(item.thumb)}" alt="" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105" />
+          ${imgTag({ src: item.thumb, alt: "", cls: "w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105", sizes: "(max-width: 640px) 96px, 186px", lazy: true })}
           <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-end justify-between p-2">
             <p class="text-[10px] font-bold text-white truncate">${esc(item.title)}</p>
             <span class="w-6 h-6 rounded-full bg-[#ff5e1a] text-black flex items-center justify-center shrink-0 shadow">${PLAY_ICON_SVG}</span>
@@ -706,8 +727,8 @@
   function setBA(idx) {
     if (!ITEMS.length) return;
     baIdx = Math.min(ITEMS.length - 1, Math.max(0, idx));
-    baAfter.src = ITEMS[baIdx].src;
-    baBefore.src = ITEMS[baIdx].src;
+    setImg("ba-after", ITEMS[baIdx].src);
+    setImg("ba-before", ITEMS[baIdx].src);
     syncBeforeWidth();
     baPills.innerHTML = "";
     ITEMS.forEach((it, i) => {
@@ -787,7 +808,7 @@
     const item = ITEMS[albIdx];
     stopModalVideo();
     albMainImg.classList.remove("hidden");
-    albMainImg.src = albGallery[albPhotoIdx];
+    setImg("alb-main-img", albGallery[albPhotoIdx]);
     albSub.textContent = `${item.code} / ${item.cat} • صورة ${albPhotoIdx + 1} من ${albGallery.length}`;
     albPlayBtn.textContent = item.videoSrc ? "▶ تشغيل الفيديو" : "الصورة التالية ←";
     highlightThumb(albPhotoIdx);
@@ -826,7 +847,7 @@
     albGallery.forEach((srcUrl, pIdx) => {
       const b = document.createElement("button");
       b.className = "aspect-video overflow-hidden rounded-[2px] border border-white/15 hover:border-[#ff5e1a] transition-colors";
-      b.innerHTML = `<img src="${esc(srcUrl)}" alt="${esc(item.title)}" loading="lazy" class="w-full h-full object-cover object-top" />`;
+      b.innerHTML = imgTag({ src: srcUrl, alt: item.title, cls: "w-full h-full object-cover object-top", sizes: "(max-width: 768px) 22vw, 120px", lazy: true });
       b.addEventListener("click", () => showAlbumPhoto(pIdx));
       albThumbs.appendChild(b);
     });
@@ -848,7 +869,7 @@
         const b = document.createElement("button");
         b.className = "relative aspect-video overflow-hidden rounded-[2px] border border-white/15 hover:border-[#ff5e1a] transition-colors text-right";
         b.innerHTML = `
-          <img src="${esc(r.thumb)}" alt="" loading="lazy" class="w-full h-full object-cover object-top" />
+          ${imgTag({ src: r.thumb, alt: "", cls: "w-full h-full object-cover object-top", sizes: "(max-width: 768px) 30vw, 160px", lazy: true })}
           <div class="absolute inset-0 bg-black/40 flex items-end p-1.5">
             <span class="text-[10px] font-bold text-white truncate">${esc(r.title)}</span>
           </div>
@@ -945,7 +966,7 @@
         igCard.innerHTML = `
           ${
             r.thumb
-              ? `<img src="${esc(r.thumb)}" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />`
+              ? imgTag({ src: r.thumb, alt: "", cls: "absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105", sizes: "(max-width: 640px) 44vw, 280px", lazy: true })
               : `<div class="absolute inset-0 bg-gradient-to-br from-[#2a1c11] via-[#141210] to-black"></div>`
           }
           <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
@@ -966,7 +987,7 @@
       const card = document.createElement("button");
       card.className = "group relative aspect-[9/16] rounded-[4px] overflow-hidden border border-white/10 hover:border-[#ff5e1a] bg-[#141210] text-right transition-all shadow-lg";
       card.innerHTML = `
-        <img src="${esc(r.thumb)}" alt="" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
+        ${imgTag({ src: r.thumb, alt: "", cls: "w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105", sizes: "(max-width: 640px) 44vw, 280px", lazy: true })}
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent"></div>
         <span class="absolute top-2.5 left-2.5 w-8 h-8 rounded-full bg-[#ff5e1a]/90 group-hover:bg-[#ff5e1a] text-black flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">${PLAY_ICON_SVG}</span>
         <span class="absolute top-2.5 right-2.5 bg-black/70 text-[#f4f1ea] text-[9px] font-bold px-2 py-0.5 rounded-[2px]">${esc(r.views)}</span>

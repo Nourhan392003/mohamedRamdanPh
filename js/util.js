@@ -45,5 +45,54 @@
     return { ok: true, code: m[2], kind, url: `https://www.instagram.com/${kind}/${m[2]}/` };
   }
 
-  global.MRUtil = { esc, isSafeHref, parseInstagramUrl };
+  /* =========================================================
+     نسخ الصور المصغّرة
+     scripts/optimize-images.py بيولّد images/opt/*.webp + js/image-variants.js
+     الدوال دي بتختار النسخة المناسبة حسب عرض الشاشة بدل ما تنزّل الصورة الأصلية كاملة.
+     ========================================================= */
+  const VARIANTS = global.MR_IMAGE_VARIANTS || {};
+
+  function variantsFor(src) {
+    const key = String(src ?? "").trim();
+    if (!key) return null;
+    const list = VARIANTS[key] || VARIANTS[key.replace(/^\.?\//, "")];
+    return Array.isArray(list) && list.length ? list : null;
+  }
+
+  function srcsetFor(src) {
+    const list = variantsFor(src);
+    if (!list) return "";
+    return list.map((pair) => `${pair[1]} ${pair[0]}w`).join(", ");
+  }
+
+  // يضبط صورة موجودة في الصفحة: src + srcset (لو فيه نسخ) + sizes
+  function setImgEl(el, src, sizes) {
+    if (!el || !src) return;
+    const set = srcsetFor(src);
+    if (set) {
+      el.srcset = set;
+      if (sizes) el.sizes = sizes;
+      else if (!el.sizes) el.sizes = "100vw";
+    } else {
+      el.removeAttribute("srcset");
+    }
+    el.src = src;
+  }
+
+  // يبني وسم <img> جاهز بنسخ مصغّرة — opts: {src, alt, cls, sizes, lazy, attrs}
+  function imgTag(opts = {}) {
+    const src = String(opts.src ?? "");
+    const set = srcsetFor(src);
+    const parts = [`src="${esc(src)}"`];
+    if (set) {
+      parts.push(`srcset="${esc(set)}"`, `sizes="${esc(opts.sizes || "100vw")}"`);
+    }
+    parts.push(`alt="${esc(opts.alt ?? "")}"`);
+    if (opts.cls) parts.push(`class="${esc(opts.cls)}"`);
+    if (opts.lazy) parts.push('loading="lazy"');
+    if (opts.attrs) parts.push(String(opts.attrs));
+    return `<img ${parts.join(" ")} />`;
+  }
+
+  global.MRUtil = { esc, isSafeHref, parseInstagramUrl, variantsFor, srcsetFor, setImgEl, imgTag };
 })(window);
