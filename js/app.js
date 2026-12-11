@@ -561,11 +561,11 @@
       if (i === activeRoomIdx) {
         row.classList.add("bg-[#ff5e1a]/10", "pr-3");
         titleSpan.classList.add("text-[#ff5e1a]");
-        titleSpan.classList.remove("text-white/45");
+        titleSpan.classList.remove("text-white/65");
       } else {
         row.classList.remove("bg-[#ff5e1a]/10", "pr-3");
         titleSpan.classList.remove("text-[#ff5e1a]");
-        titleSpan.classList.add("text-white/45");
+        titleSpan.classList.add("text-white/65");
       }
     });
   }
@@ -575,12 +575,12 @@
     roomRowEls.length = 0;
     ITEMS.forEach((item, idx) => {
       const btn = document.createElement("button");
-      btn.className = "room-row-btn w-full py-0.5 sm:py-1.5 px-2 flex items-center justify-between text-right transition-all rounded-[2px]";
+      btn.className = "room-row-btn w-full py-2 sm:py-1.5 px-2 flex items-center justify-between text-right transition-all rounded-[2px]";
       const countNum = (item.album && item.album.length) || 1;
       btn.innerHTML = `
         <div class="flex items-center gap-1 sm:gap-4 min-w-0">
           <span class="font-mono text-[9px] sm:text-xs text-[#ff5e1a] font-bold shrink-0">${esc(item.code)}</span>
-          <span class="room-title-span text-[11px] sm:text-xl font-black tracking-tight text-white/45 transition-colors truncate">${esc(item.cat)}</span>
+          <span class="room-title-span text-[11px] sm:text-xl font-black tracking-tight text-white/65 transition-colors truncate">${esc(item.cat)}</span>
         </div>
         <span class="text-[9px] text-[#8a847c] hidden sm:inline shrink-0">عرض (${countNum}) ←</span>
       `;
