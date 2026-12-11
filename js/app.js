@@ -418,7 +418,7 @@
 
       const countNum = (item.album && item.album.length) || 1;
       card.innerHTML = `
-        <img src="${esc(item.src)}" alt="${esc(item.title)}" class="w-full h-full object-cover object-top" />
+        <img src="${esc(item.src)}" alt="" class="w-full h-full object-cover object-top" />
         <div class="arc-card-overlay absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent transition-opacity duration-300"></div>
         <span class="arc-card-badge absolute top-3 left-3 bg-black/75 text-[#ff5e1a] text-[10px] font-mono px-2 py-0.5 rounded-[2px] transition-opacity duration-300">${esc(item.code)}</span>
         <div class="arc-card-caption absolute bottom-3 right-3 left-3 transition-opacity duration-300">
@@ -642,7 +642,7 @@
       p.style.zIndex = 10 + idx;
       p.innerHTML = `
         <div class="relative aspect-[1/1.05] overflow-hidden bg-black">
-          <img src="${esc(item.thumb)}" alt="${esc(item.title)}" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105" />
+          <img src="${esc(item.thumb)}" alt="" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-end justify-between p-2">
             <p class="text-[10px] font-bold text-white truncate">${esc(item.title)}</p>
             <span class="w-5 h-5 rounded-full bg-[#ff5e1a] text-black flex items-center justify-center shrink-0 shadow">${PLAY_ICON_SVG}</span>
@@ -848,7 +848,7 @@
         const b = document.createElement("button");
         b.className = "relative aspect-video overflow-hidden rounded-[2px] border border-white/15 hover:border-[#ff5e1a] transition-colors text-right";
         b.innerHTML = `
-          <img src="${esc(r.thumb)}" alt="${esc(r.title)}" loading="lazy" class="w-full h-full object-cover object-top" />
+          <img src="${esc(r.thumb)}" alt="" loading="lazy" class="w-full h-full object-cover object-top" />
           <div class="absolute inset-0 bg-black/40 flex items-end p-1.5">
             <span class="text-[10px] font-bold text-white truncate">${esc(r.title)}</span>
           </div>
@@ -945,7 +945,7 @@
         igCard.innerHTML = `
           ${
             r.thumb
-              ? `<img src="${esc(r.thumb)}" alt="${esc(r.title)}" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />`
+              ? `<img src="${esc(r.thumb)}" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />`
               : `<div class="absolute inset-0 bg-gradient-to-br from-[#2a1c11] via-[#141210] to-black"></div>`
           }
           <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
@@ -966,7 +966,7 @@
       const card = document.createElement("button");
       card.className = "group relative aspect-[9/16] rounded-[4px] overflow-hidden border border-white/10 hover:border-[#ff5e1a] bg-[#141210] text-right transition-all shadow-lg";
       card.innerHTML = `
-        <img src="${esc(r.thumb)}" alt="${esc(r.title)}" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
+        <img src="${esc(r.thumb)}" alt="" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent"></div>
         <span class="absolute top-2.5 left-2.5 w-8 h-8 rounded-full bg-[#ff5e1a]/90 group-hover:bg-[#ff5e1a] text-black flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">${PLAY_ICON_SVG}</span>
         <span class="absolute top-2.5 right-2.5 bg-black/70 text-[#f4f1ea] text-[9px] font-bold px-2 py-0.5 rounded-[2px]">${esc(r.views)}</span>
