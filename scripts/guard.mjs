@@ -6,7 +6,10 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+const GUARD_VERSION = "guard v1 — syntax, JSON, asset references, security headers";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+
+console.log(`[${GUARD_VERSION}] starting`);
 const problems = [];
 
 function walk(dir, out = []) {
@@ -71,3 +74,4 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(`تمام: ${jsFiles.length} ملف JS، ${jsonFiles.length} ملف JSON، الصفحات والرؤوس سليمة.`);
+console.log(`[${GUARD_VERSION}] passed`);
