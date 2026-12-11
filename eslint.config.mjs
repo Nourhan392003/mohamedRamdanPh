@@ -36,6 +36,8 @@ const browserGlobals = {
   structuredClone: "readonly",
   crypto: "readonly",
   CSS: "readonly",
+  createImageBitmap: "readonly",
+  File: "readonly",
 };
 
 export default [

@@ -4,7 +4,6 @@ import { S } from "../state.js";
 import { adminContent, confirmDelete, esc, markDirty, showToast } from "../ui.js";
 import { refresh } from "../router.js";
 export function render() {
-  const pkgH = S.siteData.packagesHeader || {};
   const pkgs = S.siteData.packages || [];
 
   const headerCard = renderPanelCard(
