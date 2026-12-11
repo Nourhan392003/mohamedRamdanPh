@@ -308,6 +308,39 @@
     return null;
   }
 
+  // تصغير الصور قبل الرفع: أقصى ضلع 2000px وتحويل لـ WebP
+  // (بيوفّر مساحة التخزين وبيسرّع الموقع — الفيديو زي ما هو)
+  const MAX_IMAGE_EDGE = 2000;
+  const SHRINK_OVER_BYTES = 600 * 1024;
+  const WEBP_QUALITY = 0.82;
+
+  async function shrinkImage(file) {
+    try {
+      if (typeof createImageBitmap !== "function") return null;
+      const bitmap = await createImageBitmap(file);
+      const longEdge = Math.max(bitmap.width, bitmap.height);
+      if (longEdge <= MAX_IMAGE_EDGE && file.size <= SHRINK_OVER_BYTES) {
+        bitmap.close && bitmap.close();
+        return null; // صغيرة أصلاً
+      }
+      const scale = longEdge > MAX_IMAGE_EDGE ? MAX_IMAGE_EDGE / longEdge : 1;
+      const width = Math.max(1, Math.round(bitmap.width * scale));
+      const height = Math.max(1, Math.round(bitmap.height * scale));
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx2d = canvas.getContext("2d");
+      ctx2d.drawImage(bitmap, 0, 0, width, height);
+      bitmap.close && bitmap.close();
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/webp", WEBP_QUALITY));
+      if (!blob || blob.size >= file.size) return null;
+      const stem = String(file.name || "image").replace(/\.[^.]+$/, "").replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 48) || "image";
+      return new File([blob], `${stem}.webp`, { type: "image/webp", lastModified: Date.now() });
+    } catch {
+      return null; // لو المتصفح مش قادر، نرفع الأصل
+    }
+  }
+
   async function upload(file, kind) {
     const isVideo = kind === "video";
     const limitMb = isVideo ? MAX_VIDEO_MB : MAX_IMAGE_MB;
@@ -341,18 +374,31 @@
       throw new Error("محتوى الملف مش مطابق لصيغته — ارفع ملف سليم");
     }
 
+    // الصور بتتصغّر وتتحوّل WebP قبل الرفع — الفيديو بيترفع زي ما هو
+    let payload = file;
+    let outExt = ext;
+    let outMime = file.type || (isVideo ? "video/mp4" : "image/jpeg");
+    if (!isVideo) {
+      const shrunk = await shrinkImage(file);
+      if (shrunk) {
+        payload = shrunk;
+        outExt = ".webp";
+        outMime = "image/webp";
+      }
+    }
+
     const stem =
-      String(file.name)
+      String(payload.name || file.name)
         .replace(/\.[^.]+$/, "")
         .replace(/[^a-zA-Z0-9_-]/g, "_")
         .slice(0, 48) || "media";
-    const name = `${Date.now()}_${Math.random().toString(16).slice(2, 8)}_${stem}${ext}`;
+    const name = `${Date.now()}_${Math.random().toString(16).slice(2, 8)}_${stem}${outExt}`;
     const path = (isVideo ? "videos/" : "images/") + name;
 
-    const { error } = await sb.storage.from(BUCKET).upload(path, file, {
+    const { error } = await sb.storage.from(BUCKET).upload(path, payload, {
       cacheControl: "31536000",
       upsert: false,
-      contentType: file.type || (isVideo ? "video/mp4" : "image/jpeg"),
+      contentType: outMime,
     });
     if (error) {
       if (/row-level security|policy/i.test(error.message)) {
