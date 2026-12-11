@@ -35,6 +35,7 @@ const browserGlobals = {
   confirm: "readonly",
   structuredClone: "readonly",
   crypto: "readonly",
+  CSS: "readonly",
 };
 
 export default [
