@@ -1,0 +1,26 @@
+# =========================================================
+# رؤوس أمان تُطبَّق على Cloudflare Pages (الملف بيقرأه Cloudflare وقت البناء)
+# ملاحظة: GitHub Pages مش بيدعم الملف ده، فبيتجاهله بأمان.
+# =========================================================
+
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
+
+# ---------- الصفحة العامة ----------
+/
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.cdninstagram.com https://*.fbcdn.net https://aocscpfdbnzwynlfcvzn.supabase.co; media-src 'self' data: blob: https://aocscpfdbnzwynlfcvzn.supabase.co; connect-src 'self' https://aocscpfdbnzwynlfcvzn.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com; frame-src https://www.instagram.com; upgrade-insecure-requests
+
+/index.html
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.cdninstagram.com https://*.fbcdn.net https://aocscpfdbnzwynlfcvzn.supabase.co; media-src 'self' data: blob: https://aocscpfdbnzwynlfcvzn.supabase.co; connect-src 'self' https://aocscpfdbnzwynlfcvzn.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com; frame-src https://www.instagram.com; upgrade-insecure-requests
+
+# ---------- لوحة التحكم (محتاجة supabase-js من jsdelivr) ----------
+/admin
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.cdninstagram.com https://*.fbcdn.net https://aocscpfdbnzwynlfcvzn.supabase.co; media-src 'self' data: blob: https://aocscpfdbnzwynlfcvzn.supabase.co; connect-src 'self' https://aocscpfdbnzwynlfcvzn.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com; frame-src https://www.instagram.com; upgrade-insecure-requests
+
+/admin.html
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.cdninstagram.com https://*.fbcdn.net https://aocscpfdbnzwynlfcvzn.supabase.co; media-src 'self' data: blob: https://aocscpfdbnzwynlfcvzn.supabase.co; connect-src 'self' https://aocscpfdbnzwynlfcvzn.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com; frame-src https://www.instagram.com; upgrade-insecure-requests
