@@ -75,51 +75,9 @@ export function initConfig(ctx) {
     setText("pkg-h-main", pkH.headingMain);
     setText("pkg-h-accent", pkH.headingAccent);
     setText("pkg-subtitle", pkH.subtitle);
-    const pkgGrid = document.getElementById("packages-grid");
-    if (pkgGrid) {
-      const visiblePkgs = pk.filter((p) => p.visible !== false);
-      pkgGrid.innerHTML = visiblePkgs
-        .map((p) => {
-          const feats = (p.features || [])
-            .map(
-              (f) => `
-            <li class="flex items-start gap-1.5 text-[10px] sm:text-[11px] text-[#c9c2b8] leading-snug sm:leading-relaxed">
-              <span class="text-[#ff5e1a] font-bold mt-0.5 shrink-0">✓</span>
-              <span>${esc(f)}</span>
-            </li>`
-            )
-            .join("");
-          const badge = p.badge
-            ? `<span class="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 bg-[#ff5e1a] text-black text-[8px] sm:text-[9px] font-extrabold px-2 py-0.5 sm:px-2.5 rounded-full">${esc(p.badge)}</span>`
-            : "";
-          // خانة السعر: لو فيه سعر نعرضه، لو لأ نعرض "تواصل للتسعير"
-          const priceLine =
-            p.price
-              ? `<div class="flex items-baseline gap-1.5 mt-1.5 sm:mt-2.5" dir="rtl">
-                   <span class="text-xl sm:text-3xl font-black text-white">${esc(p.price)}</span>
-                   <span class="text-xs text-[#ff5e1a] font-bold">${esc(p.currency || "")}</span>
-                 </div>`
-              : `<div class="mt-1.5 sm:mt-2.5" dir="rtl">
-                   <span class="inline-block border border-[#ff5e1a]/50 text-[#ff5e1a] text-[10px] sm:text-[11px] font-bold px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full">تواصل للتسعير</span>
-                 </div>`;
-          const cta = `
-            <a href="#booking" data-package="${esc(p.name)}" class="pkg-cta pkg-book-btn ${p.highlight ? "btn-orange" : "border border-[#ff5e1a]/60 text-[#ff5e1a] hover:bg-[#ff5e1a] hover:text-black"} block text-center text-[10px] sm:text-[11px] font-bold px-4 sm:px-5 py-1.5 sm:py-2.5 rounded-full mt-3 sm:mt-5 transition-colors">${esc(p.ctaText || "اطلب الباقة")}</a>`;
-          return `
-          <div class="pkg-card relative ${p.highlight ? "bg-[#171310] border-[#ff5e1a]/70 shadow-[0_20px_60px_rgba(255,94,26,0.12)]" : "bg-[#121110] border-white/10"} border rounded-[8px] sm:rounded-[10px] p-3.5 sm:p-5 flex flex-col h-full">
-            ${badge}
-            <div class="pkg-num w-6 h-6 sm:w-8 sm:h-8 rounded-full ${p.highlight ? "bg-[#ff5e1a] text-black" : "bg-white/5 text-[#ff5e1a] border border-[#ff5e1a]/40"} flex items-center justify-center text-[10px] sm:text-xs font-black">
-              ${String(visiblePkgs.indexOf(p) + 1).padStart(2, "0")}
-            </div>
-            <h3 class="text-base sm:text-xl font-black text-white mt-2 sm:mt-3">${esc(p.name)}</h3>
-            ${priceLine}
-            <div class="border-t border-white/10 mt-2.5 sm:mt-4 pt-2.5 sm:pt-4 flex-1">
-              <p class="text-[8px] sm:text-[9px] font-bold tracking-wider text-[#8a847c] uppercase mb-1.5 sm:mb-2.5">ماذا تشمل</p>
-              <ul class="space-y-1 sm:space-y-2">${feats}</ul>
-            </div>
-            ${cta}
-          </div>`;
-        })
-        .join("");
+    const pkgRail = document.getElementById("packages-rail");
+    if (pkgRail) {
+      renderPackageTickets(pkgRail, pk);
     }
 
     setText("prn-h-main", pr.headingMain);
@@ -211,5 +169,135 @@ export function initConfig(ctx) {
     setText("ftr-display", ft.displayTitle);
     setText("ftr-copy", ft.copyright);
   }
+
+  // =========================================================
+  // الباقات على شكل تذاكر سينما
+  // =========================================================
+  function ticketStamp(id, ringText, centerText, big) {
+    return `<svg viewBox="0 0 120 120" aria-hidden="true">
+      <defs><path id="${id}" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs>
+      <circle cx="60" cy="60" r="53" fill="none" stroke="currentColor" stroke-width="2.4"/>
+      <circle cx="60" cy="60" r="45" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity=".85"/>
+      <text font-family="ui-monospace,monospace" font-size="8.4" letter-spacing="1.6" fill="currentColor" opacity=".95">
+        <textPath href="#${id}" startOffset="50%" text-anchor="middle">${ringText}</textPath>
+      </text>
+      <text x="60" y="60" text-anchor="middle" font-family="Cairo,sans-serif" font-size="${big ? 13 : 11}" font-weight="800" fill="currentColor" dy="4">${centerText}</text>
+      <line x1="34" y1="70" x2="86" y2="70" stroke="currentColor" stroke-width="1" opacity=".6"/>
+    </svg>`;
+  }
+
+  const TEAR_PATH = "M0 0 L10 0 L6 9 L10 18 L5 28 L9 38 L4 47 L10 57 L6 66 L9 76 L4 86 L10 96 L5 106 L9 115 L4 125 L10 135 L6 145 L9 155 L4 165 L10 175 L5 185 L9 195 L4 205 L10 215 L6 225 L9 232 L4 240 L0 240 Z";
+
+  function ticketMarkup(p, idx) {
+    const num = String(idx + 1).padStart(2, "0");
+    const hot = p.highlight === true;
+    const feats = (p.features || [])
+      .map((f) => `<li><i>✓</i><span>${esc(f)}</span></li>`)
+      .join("");
+    const price = String(p.price || "").trim();
+    const priceHTML = price
+      ? `<div class="pk-price">${esc(price)}<small dir="rtl">${esc(p.currency || "")}</small></div>`
+      : '<div class="pk-price ask">تواصل للتسعير</div>';
+    const stamp = hot
+      ? `<div class="pk-stamp big">${ticketStamp("pkring" + idx, "MOHAMED RAMDAN · VISUALS · CAIRO ·", "الأكثر طلباً", true)}</div>`
+      : `<div class="pk-stamp small">${ticketStamp("pkring" + idx, "ADMIT ONE · VISUAL STORY ·", "باقة", false)}</div>`;
+    return `
+      <article class="pk-ticket${hot ? " hot" : ""}" data-name="${esc(p.name)}">
+        <div class="pk-body">
+          <div class="pk-meta" dir="ltr"><b>TICKET</b> <span>No. ${num}</span> <span>·</span> <span>${esc(String(p.id || "PKG").toUpperCase())}</span></div>
+          <h3 class="pk-name">${esc(p.name)}</h3>
+          <ul class="pk-feats">${feats}</ul>
+          <span class="pk-bignum">${num}</span>
+          ${stamp}
+        </div>
+        <div class="pk-stub">
+          <span class="pk-notch t"></span><span class="pk-notch b"></span>
+          <svg class="pk-tear" viewBox="0 0 10 240" preserveAspectRatio="none" aria-hidden="true"><path fill="#0c0b0a" d="${TEAR_PATH}"/></svg>
+          <div class="pk-price-wrap">
+            <span class="pk-price-label">${price ? "سعر الباقة" : "السعر"}</span>
+            ${priceHTML}
+          </div>
+          <a href="#booking" data-package="${esc(p.name)}" class="pk-cta pkg-book-btn">${esc(p.ctaText || "احجز الباقة")}</a>
+          <div class="pk-barcode"></div>
+          <div class="pk-serial">${hot ? "VIP · FRONT ROW" : "ADMIT ONE"}</div>
+        </div>
+      </article>`;
+  }
+
+  function renderPackageTickets(rail, list) {
+    const visible = (list || []).filter((p) => p.visible !== false);
+    const dotsEl = document.getElementById("pk-dots");
+    const counterEl = document.getElementById("pk-counter");
+    const hintEl = document.getElementById("pk-hint");
+    const isPhone = () => window.matchMedia("(max-width: 639px)").matches;
+
+    rail.innerHTML = visible.map((p, i) => ticketMarkup(p, i)).join("");
+    const tickets = Array.from(rail.querySelectorAll(".pk-ticket"));
+
+    if (!tickets.length) {
+      if (counterEl) counterEl.textContent = "00 / 00";
+      return;
+    }
+
+    if (dotsEl) {
+      dotsEl.innerHTML = "";
+      tickets.forEach((t, i) => {
+        const d = document.createElement("i");
+        if (i === 0) d.className = "on";
+        d.addEventListener("click", () => {
+          t.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          setActive(i);
+        });
+        dotsEl.appendChild(d);
+      });
+    }
+
+    function setActive(idx) {
+      tickets.forEach((t, k) => t.classList.toggle("is-active", k === idx));
+      if (dotsEl) Array.from(dotsEl.children).forEach((d, k) => d.classList.toggle("on", k === idx));
+      if (counterEl) {
+        counterEl.innerHTML = `<b>${String(idx + 1).padStart(2, "0")}</b> / ${String(tickets.length).padStart(2, "0")}`;
+      }
+    }
+
+    // الموبايل: التذكرة اللي في النص بس هي النشطة
+    rail.addEventListener(
+      "scroll",
+      () => {
+        if (!isPhone()) return;
+        const box = rail.getBoundingClientRect();
+        const mid = box.left + box.width / 2;
+        let best = 0;
+        let dist = Infinity;
+        tickets.forEach((t, i) => {
+          const r = t.getBoundingClientRect();
+          const d = Math.abs(r.left + r.width / 2 - mid);
+          if (d < dist) {
+            dist = d;
+            best = i;
+          }
+        });
+        setActive(best);
+      },
+      { passive: true }
+    );
+
+    tickets.forEach((t, i) => {
+      t.addEventListener("click", (event) => {
+        if (!isPhone() || t.classList.contains("is-active") || event.target.closest(".pk-cta")) return;
+        t.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        setActive(i);
+      });
+    });
+
+    if (!isPhone()) {
+      tickets.forEach((t) => t.classList.add("is-active"));
+      if (hintEl) hintEl.textContent = "";
+    } else {
+      setActive(0);
+    }
+  }
+
+
   return { applySiteConfig };
 }

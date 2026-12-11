@@ -428,3 +428,160 @@
   .cinema-strip .vid { transition: none; }
   .cinema-strip .badge .eq i { animation: none; }
 }
+
+/* =========================================================
+   الباقات — تذاكر سينما (cinema tickets)
+   ========================================================= */
+#packages .pk-sprocket {
+  height: 8px; margin: 0 auto; max-width: 1024px;
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.15) 0 9px, transparent 9px 21px);
+  opacity: 0.5;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+#packages .pk-band-top { margin: 26px 0 10px; }
+#packages .pk-band-bot { margin: 14px 0 0; }
+
+#packages .pk-rail { display: flex; flex-direction: column; gap: 14px; }
+#packages .pk-ticket {
+  position: relative; display: grid; grid-template-columns: 1fr 232px;
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.035) 0.5px, transparent 0.5px) 0 0 / 4px 4px,
+    linear-gradient(135deg, #171412 0%, #121010 46%, #0f0e0d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+#packages .pk-ticket:hover { border-color: rgba(255, 94, 26, 0.45); transform: translateY(-2px); }
+#packages .pk-ticket.hot {
+  background:
+    radial-gradient(rgba(255, 94, 26, 0.05) 0.5px, transparent 0.5px) 0 0 / 4px 4px,
+    linear-gradient(135deg, #1d1512 0%, #161110 48%, #110e0d 100%);
+  border-color: rgba(255, 94, 26, 0.55);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.6), 0 10px 46px rgba(255, 94, 26, 0.14);
+}
+#packages .pk-ticket::before {
+  content: ""; position: absolute; top: 6px; right: 0; left: 0; height: 5px; pointer-events: none;
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0 6px, transparent 6px 20px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+}
+#packages .pk-body {
+  padding: 24px 26px 22px; position: relative; min-width: 0;
+  display: flex; flex-direction: column; justify-content: center;
+}
+#packages .pk-meta {
+  display: flex; align-items: center; gap: 10px; font-size: 9px; letter-spacing: 0.28em;
+  color: #8a847c; text-transform: uppercase; direction: ltr; justify-content: flex-end;
+}
+#packages .pk-meta b { color: #ff5e1a; font-weight: 700; }
+#packages .pk-name { margin: 8px 0 0; font-size: 21px; font-weight: 800; color: #fff; line-height: 1.25; }
+#packages .pk-feats {
+  list-style: none; margin: 14px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 26px; max-width: 640px;
+}
+#packages .pk-feats li { display: flex; gap: 7px; align-items: flex-start; font-size: 11px; line-height: 1.5; color: #c9c2b8; }
+#packages .pk-feats i { color: #ff5e1a; font-style: normal; font-weight: 700; line-height: 1.35; }
+#packages .pk-bignum {
+  position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+  font-family: "Anton", sans-serif; font-size: 118px; line-height: 0.8;
+  color: rgba(255, 255, 255, 0.032); pointer-events: none; user-select: none; letter-spacing: -0.02em;
+}
+#packages .pk-ticket.hot .pk-bignum { color: rgba(255, 94, 26, 0.09); }
+
+#packages .pk-stub {
+  position: relative; border-inline-start: 1px dashed rgba(255, 255, 255, 0.22);
+  padding: 22px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(0, 0, 0, 0.18));
+}
+#packages .pk-ticket.hot .pk-stub { border-inline-start-color: rgba(255, 94, 26, 0.45); }
+#packages .pk-notch {
+  position: absolute; width: 18px; height: 18px; border-radius: 50%;
+  background: #0c0b0a; border: 1px solid rgba(255, 255, 255, 0.1); z-index: 3;
+}
+#packages .pk-notch.t { top: -10px; inset-inline-start: -10px; }
+#packages .pk-notch.b { bottom: -10px; inset-inline-start: -10px; }
+#packages .pk-ticket.hot .pk-notch { border-color: rgba(255, 94, 26, 0.35); }
+#packages .pk-tear { position: absolute; top: 0; bottom: 0; inset-inline-end: -1px; width: 10px; height: 100%; pointer-events: none; z-index: 2; }
+
+#packages .pk-price-wrap { display: flex; flex-direction: column; gap: 2px; }
+#packages .pk-price-label { font-size: 8px; letter-spacing: 0.26em; text-transform: uppercase; color: #8a847c; }
+#packages .pk-price {
+  font-family: "Anton", sans-serif; font-size: 46px; line-height: 0.95; color: #fff;
+  display: flex; align-items: baseline; gap: 6px; direction: ltr;
+}
+#packages .pk-price small { font-family: "Cairo", sans-serif; font-size: 14px; font-weight: 700; color: #ff5e1a; letter-spacing: 0; }
+#packages .pk-price.ask { font-family: "Cairo", sans-serif; font-size: 19px; font-weight: 800; color: #ff5e1a; letter-spacing: 0; direction: rtl; }
+#packages .pk-cta {
+  display: block; text-align: center; text-decoration: none; font-size: 11px; font-weight: 800;
+  padding: 10px 12px; border-radius: 999px; border: 1px solid rgba(255, 94, 26, 0.6); color: #ff5e1a;
+  transition: 0.2s; cursor: pointer; background: transparent;
+}
+#packages .pk-cta:hover { background: #ff5e1a; color: #070707; border-color: #ff5e1a; }
+#packages .pk-ticket.hot .pk-cta { background: #ff5e1a; color: #070707; border-color: #ff5e1a; }
+#packages .pk-ticket.hot .pk-cta:hover { filter: brightness(1.08); }
+#packages .pk-barcode {
+  height: 22px; border-radius: 2px; opacity: 0.5;
+  background-image: repeating-linear-gradient(90deg, #f4f1ea 0 1px, transparent 1px 3px, #f4f1ea 3px 5px, transparent 5px 9px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+#packages .pk-serial { font-size: 8px; letter-spacing: 0.3em; color: #8a847c; text-align: center; }
+
+#packages .pk-stamp { position: absolute; color: #ff5e1a; opacity: 0.86; pointer-events: none; z-index: 4; transform: rotate(-13deg); }
+#packages .pk-stamp svg { display: block; width: 100%; height: 100%; }
+#packages .pk-stamp.big { width: 116px; height: 116px; left: 96px; top: 50%; margin-top: -58px; opacity: 0.92; }
+#packages .pk-stamp.small { width: 76px; height: 76px; left: 104px; top: 50%; margin-top: -38px; opacity: 0.4; transform: rotate(-9deg); }
+#packages .pk-ticket.hot .pk-stamp.big { color: #ff6b2c; }
+
+#packages .pk-foot { display: none; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; }
+#packages .pk-dots { display: flex; gap: 7px; }
+#packages .pk-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); cursor: pointer; transition: 0.2s; }
+#packages .pk-dots i.on { background: #ff5e1a; width: 18px; border-radius: 3px; }
+#packages .pk-counter { font-size: 10px; letter-spacing: 0.22em; color: #8a847c; direction: ltr; }
+#packages .pk-counter b { color: #fff; }
+#packages .pk-hint { font-size: 10px; color: #8a847c; letter-spacing: 0.06em; }
+
+@media (max-width: 639px) {
+  #packages .pk-rail {
+    flex-direction: row; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+    gap: 12px; padding: 6px 7vw 10px; scrollbar-width: none; overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  #packages .pk-rail::-webkit-scrollbar { display: none; }
+  #packages .pk-ticket {
+    flex: 0 0 84vw; grid-template-columns: 1fr; scroll-snap-align: center;
+    opacity: 0.5; transform: scale(0.955);
+    transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+  #packages .pk-ticket.is-active { opacity: 1; transform: scale(1); }
+  #packages .pk-body { padding: 22px 18px 16px; }
+  #packages .pk-feats { grid-template-columns: 1fr; gap: 5px; margin-top: 12px; }
+  #packages .pk-name { font-size: 19px; }
+  #packages .pk-bignum { display: none; }
+  #packages .pk-stub {
+    border-inline-start: 0; border-top: 1px dashed rgba(255, 255, 255, 0.22);
+    padding: 14px 18px 16px; flex-direction: row; align-items: center; gap: 14px;
+  }
+  #packages .pk-ticket.hot .pk-stub { border-top-color: rgba(255, 94, 26, 0.45); }
+  #packages .pk-notch.t { top: -10px; bottom: auto; inset-inline-start: -10px; inset-inline-end: auto; }
+  #packages .pk-notch.b { top: -10px; bottom: auto; inset-inline-start: auto; inset-inline-end: -10px; }
+  #packages .pk-tear { display: none; }
+  #packages .pk-ticket { border-radius: 10px 10px 8px 8px; }
+  #packages .pk-ticket::after {
+    content: ""; position: absolute; left: -1px; right: -1px; bottom: -1px; height: 11px; z-index: 5; pointer-events: none;
+    background-image: radial-gradient(circle at 8px 100%, #0c0b0a 6.2px, transparent 6.7px);
+    background-size: 16px 11px; background-repeat: repeat-x;
+  }
+  #packages .pk-barcode { flex: 1; height: 18px; order: 3; }
+  #packages .pk-serial { display: none; }
+  #packages .pk-price { font-size: 38px; }
+  #packages .pk-price.ask { font-size: 17px; }
+  #packages .pk-cta { padding: 9px 14px; font-size: 10px; white-space: nowrap; }
+  #packages .pk-ticket.is-active .pk-cta { background: #ff5e1a; color: #070707; border-color: #ff5e1a; }
+  #packages .pk-stamp.big { width: 84px; height: 84px; left: 16px; top: 12px; bottom: auto; margin-top: 0; }
+  #packages .pk-stamp.small { width: 58px; height: 58px; left: 14px; top: 10px; bottom: auto; margin-top: 0; opacity: 0.34; }
+  #packages .pk-foot { display: flex; padding: 0 7vw; }
+}
