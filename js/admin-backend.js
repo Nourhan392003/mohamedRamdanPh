@@ -535,6 +535,51 @@
     };
   }
 
+
+  // =========================================================
+  // التحقق بخطوتين (TOTP) — Supabase Auth MFA
+  // =========================================================
+  async function mfaAssurance() {
+    const { data, error } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (error) throw new Error(error.message || "تعذر قراءة حالة التحقق بخطوتين");
+    return data;
+  }
+
+  async function mfaFactors() {
+    const { data, error } = await sb.auth.mfa.listFactors();
+    if (error) throw new Error(error.message || "تعذر قراءة عوامل التحقق");
+    const all = (data && data.all) || [];
+    return all.filter((f) => f.status === "verified");
+  }
+
+  async function mfaEnroll() {
+    const { data, error } = await sb.auth.mfa.enroll({
+      factorType: "totp",
+      friendlyName: "Authenticator " + new Date().toISOString().slice(0, 10),
+    });
+    if (error) throw new Error(error.message || "تعذر بدء تفعيل التحقق بخطوتين");
+    return data; // { id, totp: { qr_code, secret, uri } }
+  }
+
+  async function mfaVerify(factorId, code) {
+    const clean = String(code || "").replace(/\D/g, "");
+    if (clean.length !== 6) throw new Error("الكود لازم يكون 6 أرقام");
+    const { data, error } = await sb.auth.mfa.challengeAndVerify({ factorId, code: clean });
+    if (error) throw new Error(error.message || "الكود غلط — جرّب الكود الجديد من التطبيق");
+    return data;
+  }
+
+  async function mfaUnenroll(factorId) {
+    const { error } = await sb.auth.mfa.unenroll({ factorId });
+    if (error) throw new Error(error.message || "تعذر إلغاء التحقق بخطوتين");
+  }
+
+  // يرجّع أول عامل متحقَّق منه (أو null)
+  async function mfaActiveFactor() {
+    const factors = await mfaFactors();
+    return factors.length ? factors[0] : null;
+  }
+
   global.MRBackend = {
     getContent,
     saveContent,
@@ -548,6 +593,12 @@
     signIn,
     signOut,
     getSession,
+    mfaAssurance,
+    mfaFactors,
+    mfaActiveFactor,
+    mfaEnroll,
+    mfaVerify,
+    mfaUnenroll,
     requestPasswordReset,
     consumeRecoveryLink,
     updatePassword,

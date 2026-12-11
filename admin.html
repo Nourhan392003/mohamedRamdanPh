@@ -49,6 +49,24 @@
           نسيت كلمة المرور؟
         </button>
       </form>
+
+      <!-- خطوة التحقق بخطوتين (بتظهر بس لو الحساب مفعّل عليه) -->
+      <form id="mfa-form" class="hidden space-y-4">
+        <div class="rounded-lg border border-[#ff5e1a]/30 bg-[#ff5e1a]/5 px-3 py-2.5">
+          <p class="text-[11px] text-[#e5dfd6] leading-relaxed">
+            الحساب محمي بالتحقق بخطوتين. افتح تطبيق المصادقة (Google Authenticator أو Authy) واكتب الكود المكوّن من 6 أرقام.
+          </p>
+        </div>
+        <div>
+          <label for="mfa-code" class="block text-xs font-bold text-[#e5dfd6] mb-2">كود التحقق</label>
+          <input id="mfa-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr" placeholder="000000" class="editorial-input text-center tracking-[0.4em] font-black text-lg" />
+        </div>
+        <p id="mfa-login-error" class="hidden text-xs text-red-400 font-bold"></p>
+        <button type="submit" class="btn-orange w-full py-3 rounded-full text-xs">تأكيد الكود ←</button>
+        <button type="button" id="mfa-cancel-btn" class="w-full text-center text-[11px] text-[#8a847c] hover:text-white transition-colors pt-1">
+          رجوع لتسجيل الدخول
+        </button>
+      </form>
       <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-[11px] text-[#8a847c]">
         <span>محمي — الدخول للمصرّح لهم فقط</span>
         <a href="/" class="hover:text-white transition-colors">العودة للموقع ↗︎</a>
@@ -218,8 +236,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
   <script src="js/supabase-config.js?v=1"></script>
   <script src="js/util.js?v=5"></script>
-  <script src="js/admin-backend.js?v=4"></script>
-  <script type="module" src="js/admin/main.js?v=1"></script>
+  <script src="js/admin-backend.js?v=5"></script>
+  <script type="module" src="js/admin/main.js?v=2"></script>
   <script src="js/admin-auth.js?v=1"></script>
   <script src="js/admin-history.js?v=1"></script>
 </body>

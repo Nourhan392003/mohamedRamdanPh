@@ -15,6 +15,7 @@ import {
   wireEditorButtons,
 } from "./ui.js";
 import { setRefresh } from "./router.js";
+import { showToast } from "./ui.js";
 import { initPicker } from "./picker.js";
 import * as general from "./tabs/general.js";
 import * as hero from "./tabs/hero.js";
@@ -85,6 +86,43 @@ document.getElementById("logout-btn").addEventListener("click", async () => {
   loginView.classList.remove("hidden");
 });
 
+// ---------- التحقق بخطوتين ----------
+const mfaForm = document.getElementById("mfa-form");
+const mfaCodeInput = document.getElementById("mfa-code");
+const mfaLoginError = document.getElementById("mfa-login-error");
+let pendingFactorId = null;
+
+function showMfaStep(factorId) {
+  pendingFactorId = factorId;
+  loginForm.classList.add("hidden");
+  mfaForm.classList.remove("hidden");
+  mfaLoginError.classList.add("hidden");
+  mfaCodeInput.value = "";
+  setTimeout(() => mfaCodeInput.focus(), 60);
+}
+
+function hideMfaStep() {
+  pendingFactorId = null;
+  mfaForm.classList.add("hidden");
+  loginForm.classList.remove("hidden");
+  mfaCodeInput.value = "";
+  mfaLoginError.classList.add("hidden");
+}
+
+// بعد أي دخول: لو الحساب عليه عامل تحقق متحقَّق منه، لازم كود قبل ما نعرض اللوحة
+async function continueAfterSignIn() {
+  const level = await backendReady().mfaAssurance();
+  if (level && level.currentLevel === "aal1" && level.nextLevel === "aal2") {
+    const factor = await backendReady().mfaActiveFactor();
+    if (factor) {
+      showMfaStep(factor.id);
+      return;
+    }
+  }
+  hideMfaStep();
+  await loadDashboard();
+}
+
 loginForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   loginError.classList.add("hidden");
@@ -94,17 +132,46 @@ loginForm.addEventListener("submit", async (e) => {
       document.getElementById("login-password").value
     );
     loginForm.reset();
-    await loadDashboard();
+    await continueAfterSignIn();
   } catch (err) {
     loginError.textContent = err.message;
     loginError.classList.remove("hidden");
   }
 });
 
+if (mfaForm) {
+  mfaForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    mfaLoginError.classList.add("hidden");
+    try {
+      if (!pendingFactorId) throw new Error("مفيش عامل تحقق مسجّل — سجّل دخول من جديد");
+      await backendReady().mfaVerify(pendingFactorId, mfaCodeInput.value);
+      hideMfaStep();
+      await loadDashboard();
+      showToast("تم التحقق ✓");
+    } catch (err) {
+      mfaLoginError.textContent = err.message;
+      mfaLoginError.classList.remove("hidden");
+    }
+  });
+}
+
+const mfaCancelBtn = document.getElementById("mfa-cancel-btn");
+if (mfaCancelBtn) {
+  mfaCancelBtn.addEventListener("click", async () => {
+    try {
+      await backendReady().signOut();
+    } catch {
+      /* تجاهل */
+    }
+    hideMfaStep();
+  });
+}
+
 (async function bootstrap() {
   try {
     const session = await backendReady().getSession();
-    if (session) await loadDashboard();
+    if (session) await continueAfterSignIn();
   } catch {
     // stay on login screen
   }

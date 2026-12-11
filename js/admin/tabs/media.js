@@ -87,6 +87,15 @@ export function render() {
         <button type="submit" class="btn-orange py-3 text-xs rounded-full">تحديث كلمة المرور</button>
       </form>
       `
+    ) +
+    renderPanelCard(
+      "التحقق بخطوتين (2FA)",
+      "حماية إضافية لحساب اللوحة: بعد كلمة المرور، كود من 6 أرقام من تطبيق المصادقة على موبايلك.",
+      `
+      <div id="mfa-card-body" class="text-xs text-[#b5aca0]">
+        <p>جارٍ التحقق من حالة الحساب…</p>
+      </div>
+      `
     )
   );
 }
@@ -94,6 +103,7 @@ export function render() {
 
 // ربط أحداث التاب
 export function wire() {
+  wireMfaCard();
   // Media & Backup & Security handlers
   adminContent.querySelectorAll(".lib-direct-upload").forEach((el) =>
     el.addEventListener("change", async () => {
@@ -160,3 +170,107 @@ export function wire() {
 
 }
 
+
+// =========================================================
+// بطاقة التحقق بخطوتين
+// =========================================================
+function wireMfaCard() {
+  const body = document.getElementById("mfa-card-body");
+  if (!body) return;
+  const backend = backendReady();
+  let enrolledFactor = null;
+
+  function renderIdle() {
+    body.innerHTML = `
+      <p class="mb-3">الحساب مش مفعّل عليه التحقق بخطوتين.</p>
+      <button type="button" id="mfa-enroll-btn" class="btn-orange py-2.5 px-5 text-xs rounded-full">فعّل التحقق بخطوتين</button>
+      <p id="mfa-card-error" class="hidden mt-3 text-xs text-red-400 font-bold"></p>`;
+    const btn = document.getElementById("mfa-enroll-btn");
+    btn.addEventListener("click", async () => {
+      btn.disabled = true;
+      btn.textContent = "جارٍ التجهيز…";
+      try {
+        const data = await backend.mfaEnroll();
+        renderEnroll(data);
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = "فعّل التحقق بخطوتين";
+        const errEl = document.getElementById("mfa-card-error");
+        errEl.textContent = err.message;
+        errEl.classList.remove("hidden");
+      }
+    });
+  }
+
+  function renderEnroll(data) {
+    const qr = (data && data.totp && data.totp.qr_code) || "";
+    const secret = (data && data.totp && data.totp.secret) || "";
+    body.innerHTML = `
+      <p class="mb-3">١) افتح تطبيق المصادقة (Google Authenticator أو Authy) وامسح الكود ده:</p>
+      <div class="bg-white p-3 rounded-lg w-fit mx-auto mb-3">${qr}</div>
+      <p class="mb-1">٢) أو اكتب المفتاح ده في التطبيق يدوي:</p>
+      <p class="mb-3 font-mono text-[13px] text-[#ff5e1a] break-all select-all" dir="ltr">${esc(secret)}</p>
+      <p class="mb-2">٣) اكتب الكود اللي ظهر في التطبيق (6 أرقام):</p>
+      <div class="flex flex-wrap items-center gap-2">
+        <input id="mfa-enroll-code" type="text" inputmode="numeric" maxlength="6" dir="ltr" placeholder="000000"
+               class="editorial-input w-32 text-center tracking-[0.3em] font-black" />
+        <button type="button" id="mfa-enroll-confirm" class="btn-orange py-2.5 px-5 text-xs rounded-full">تأكيد وتفعيل</button>
+        <button type="button" id="mfa-enroll-cancel" class="text-[11px] text-[#8a847c] hover:text-white">إلغاء</button>
+      </div>
+      <p id="mfa-card-error" class="hidden mt-3 text-xs text-red-400 font-bold"></p>`;
+
+    document.getElementById("mfa-enroll-cancel").addEventListener("click", async () => {
+      try {
+        if (data && data.id) await backend.mfaUnenroll(data.id);
+      } catch {
+        /* تجاهل */
+      }
+      loadStatus();
+    });
+
+    document.getElementById("mfa-enroll-confirm").addEventListener("click", async () => {
+      const code = document.getElementById("mfa-enroll-code").value;
+      const errEl = document.getElementById("mfa-card-error");
+      errEl.classList.add("hidden");
+      try {
+        await backend.mfaVerify(data.id, code);
+        showToast("تم تفعيل التحقق بخطوتين ✓");
+        loadStatus();
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove("hidden");
+      }
+    });
+  }
+
+  function renderEnabled(factor) {
+    body.innerHTML = `
+      <p class="mb-3">التحقق بخطوتين <span class="text-[#ff5e1a] font-bold">مفعّل ✓</span> — هيتطلب كود من تطبيق المصادقة بعد كلمة المرور.</p>
+      <button type="button" id="mfa-disable-btn" class="border border-red-400/50 text-red-300 hover:bg-red-400/10 py-2.5 px-5 text-xs rounded-full">إلغاء التحقق بخطوتين</button>
+      <p id="mfa-card-error" class="hidden mt-3 text-xs text-red-400 font-bold"></p>`;
+    document.getElementById("mfa-disable-btn").addEventListener("click", async () => {
+      if (!confirmDelete("التحقق بخطوتين")) return;
+      try {
+        await backend.mfaUnenroll(factor.id);
+        showToast("تم إلغاء التحقق بخطوتين");
+        loadStatus();
+      } catch (err) {
+        const errEl = document.getElementById("mfa-card-error");
+        errEl.textContent = err.message;
+        errEl.classList.remove("hidden");
+      }
+    });
+  }
+
+  async function loadStatus() {
+    try {
+      enrolledFactor = await backend.mfaActiveFactor();
+      if (enrolledFactor) renderEnabled(enrolledFactor);
+      else renderIdle();
+    } catch (err) {
+      body.innerHTML = `<p class="text-xs text-red-400">تعذر قراءة حالة التحقق بخطوتين: ${esc(err.message)}</p>`;
+    }
+  }
+
+  loadStatus();
+}
