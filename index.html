@@ -230,22 +230,43 @@
   <!-- =========================================================
        SECTION 5.2: REELS & CINEMA
        ========================================================= -->
-  <section id="reels" class="relative z-10 py-20 sm:py-24 border-t border-white/10 bg-[#090909]">
-    <div class="max-w-7xl mx-auto px-6 sm:px-10">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+  <section id="reels" class="cinema-strip relative z-10 border-t border-white/10">
+    <div class="wrap">
+      <div class="head-row">
         <div>
-          <p id="reels-eyebrow" class="text-[11px] font-bold tracking-[0.22em] uppercase text-[#ff5e1a] mb-2">INSTAGRAM REELS</p>
-          <h2 class="text-4xl sm:text-6xl text-white text-right" dir="ltr">
-            <span id="reels-h-main" class="font-display">REELS &amp;</span> <span id="reels-h-accent" class="font-serif-italic text-[#ff5e1a] font-normal">cinema.</span>
-          </h2>
-          <p id="reels-subtitle" class="text-xs sm:text-sm text-[#9e978e] mt-2">أحدث الفيديوهات من صفحة الإنستجرام — اضغط على أي ريلز لتشغيله بجودة عالية</p>
+          <p id="reels-eyebrow" class="eyebrow">INSTAGRAM REELS</p>
+          <h2 dir="ltr"><span id="reels-h-main" class="font-display">REELS &amp;</span> <span id="reels-h-accent" class="font-serif-italic" style="color:var(--orange,#ff5e1a)">cinema.</span></h2>
+          <p id="reels-subtitle" class="sub">أحدث الفيديوهات من الإنستجرام. الريل اللي في النص بيشتغل لوحده من غير صوت.</p>
         </div>
-        <div id="reels-filters" class="flex flex-wrap gap-2"></div>
+        <div id="reels-filters" class="chips"></div>
       </div>
+    </div>
 
-      <div id="reels-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5 sm:gap-4"></div>
+    <div class="rail-wrap">
+      <div class="sprocket"></div>
+      <div class="edge r"></div>
+      <div class="edge l"></div>
+      <button type="button" class="arrow next" id="reels-next" aria-label="الريل اللي بعده">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2 L4 8 L10 14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="arrow prev" id="reels-prev" aria-label="الريل اللي قبله">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2 L12 8 L6 14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="rail" id="reels-rail" role="region" aria-label="ريلز محمد رمضان" tabindex="0"></div>
+      <div class="sprocket"></div>
+    </div>
 
-      <div class="text-center mt-8">
+    <div class="wrap">
+      <div class="foot">
+        <div class="count" id="reels-count" dir="ltr">01 <span>/ 01</span></div>
+        <div class="dots" id="reels-dots"></div>
+        <div class="hint">
+          <span class="desk">اتنقّل بالأسهم أو بالسحب</span>
+          <span class="mob">اسحب بالصابون</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 8 H4 M7 4 L3 8 L7 12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="text-center mt-7">
         <button id="reels-toggle-all" class="hidden border border-[#ff5e1a]/60 hover:bg-[#ff5e1a] hover:text-black text-[#ff5e1a] text-xs font-bold px-6 py-2.5 rounded-[3px] transition-colors">
           عرض كل الفيديوهات
         </button>
