@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- سياسة أمان المحتوى: نفس سياسة السيرفر القديم + Supabase (قراءة المحتوى والصور) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.cdninstagram.com https://*.fbcdn.net https://aocscpfdbnzwynlfcvzn.supabase.co; media-src 'self' data: blob: https://aocscpfdbnzwynlfcvzn.supabase.co; connect-src 'self' https://aocscpfdbnzwynlfcvzn.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com; frame-src https://www.instagram.com" />
+  <title>محمد رمضان — Mohamed Ramdan Visuals</title>
+  <meta name="description" content="Mohamed Ramdan Visuals — تصوير أفراح، فاشون، بورتريه، وجلسات أطفال بأسلوب سينمائي في القاهرة." />
+  <meta name="theme-color" content="#070707" />
+  <meta property="og:title" content="محمد رمضان — Mohamed Ramdan Visuals" />
+  <meta property="og:description" content="تصوير سينمائي وإنتاج بصري يخلّي كل لحظة تتحوّل لذكرى خالدة." />
+  <meta property="og:image" content="images/ig/CkjSkdFsWIx_01.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070707'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ff5e1a'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Anton&family=Cairo:wght@400;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tailwind.css?v=4" />
+  <link rel="stylesheet" href="css/style.css?v=10" />
+</head>
+<body class="relative">
+  <div class="grain-layer"></div>
+
+  <!-- =========================================================
+       TOP NAV
+       ========================================================= -->
+  <header class="fixed top-0 inset-x-0 z-50 px-5 sm:px-10 py-3.5 flex items-center justify-between bg-[#070707]/80 backdrop-blur-md border-b border-white/5">
+    <a href="#hero" class="flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#ff5e1a]"></span>
+      <span id="hdr-brand-ar" class="font-extrabold text-sm sm:text-base tracking-tight text-white">محمد رمضان</span>
+      <span id="hdr-brand-en" class="hidden sm:inline font-serif-italic text-[#ff5e1a] text-base">Visuals</span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-7 text-xs font-semibold text-[#9e978e]">
+      <a id="nav-archive" href="#archive" class="hover:text-white transition-colors">الأرشيف</a>
+      <a id="nav-services" href="#services" class="hover:text-white transition-colors">التخصصات</a>
+      <a id="nav-packages" href="#packages" class="hover:text-white transition-colors">الباقات</a>
+      <a id="nav-prints" href="#prints" class="hover:text-white transition-colors">الطباعة</a>
+      <a id="nav-raw" href="#raw-edit" class="hover:text-white transition-colors">RAW vs Edit</a>
+      <a id="nav-reels" href="#reels" class="hover:text-white transition-colors">الريلز</a>
+    </nav>
+
+    <div class="flex items-center gap-2.5">
+      <a id="hdr-cta" href="#booking" class="btn-orange text-xs px-4 py-2 rounded-full">
+        احجز جلسة &#8599;&#xFE0E;
+      </a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       SECTION 1: FULL-SCREEN HERO PHOTO -> TURNS INTO REAR CAMERA LCD
+       ========================================================= -->
+  <main id="site-main">
+  <section id="hero" class="relative h-[160vh] bg-[#070707]">
+    <div class="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center bg-[#070707]">
+      <p id="hero-corner-tag" class="hidden sm:block absolute top-24 left-10 z-30 text-[11px] text-[#e2dbd0]/80 max-w-[180px] text-left pointer-events-none" dir="ltr">
+        Visuals that move stories forward.
+      </p>
+
+      <div id="camera-rear-wrap" class="relative z-10 w-full max-w-4xl aspect-video flex items-center justify-center pointer-events-none opacity-0 will-change-transform">
+        <img id="rear-camera-img" src="images/img_05.webp" alt="Rear Camera" class="w-full h-full object-contain select-none" style="filter: drop-shadow(0 25px 45px rgba(0,0,0,0.85)) brightness(1.15) contrast(1.05);" />
+        <div id="camera-lcd-photo" class="absolute overflow-hidden rounded-[3px] shadow-inner" style="left: 51.8%; top: 44.8%; width: 22.4%; height: 36.2%; transform: perspective(900px) rotateY(-12deg) skewY(-2deg);">
+          <img id="lcd-inner-img" src="images/ig/CkjSkdFsWIx_01.jpg" alt="LCD" class="w-full h-full object-cover object-top" />
+        </div>
+      </div>
+
+      <div id="hero-photo-stage" class="absolute inset-0 z-20 flex items-center justify-center pointer-events-none will-change-transform">
+        <div class="relative w-full h-full overflow-hidden">
+          <img id="hero-bg-img" src="images/ig/CkjSkdFsWIx_01.jpg" alt="صورة البداية" class="w-full h-full object-cover object-top" />
+          <div id="hero-photo-vignette" class="absolute inset-0 bg-gradient-to-t from-[#070707] via-[#070707]/15 to-[#070707]/45"></div>
+        </div>
+      </div>
+
+      <div id="hero-wordmark" class="absolute inset-x-0 bottom-8 sm:bottom-10 z-30 pointer-events-none select-none px-4 text-center">
+        <p id="hero-script-name" class="font-serif-italic hero-lockup-script text-4xl sm:text-6xl lg:text-7xl text-[#ff5e1a]">Mohamed Ramdan</p>
+        <h1 id="hero-display-title" class="font-display text-[19vw] sm:text-[13vw] leading-[0.82] tracking-tight text-white uppercase drop-shadow-2xl">
+          VISUALS
+        </h1>
+        <p id="hero-prompt" class="text-[11px] text-[#e2dbd0]/80 mt-4">انزل بالسكرول ↓</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 1.5: EDITORIAL STATEMENT WITH INLINE THUMBNAILS
+       ========================================================= -->
+  <section id="statement" class="relative z-10 py-16 sm:py-28 bg-[#070707] border-t border-white/5">
+    <div class="max-w-5xl mx-auto px-5 sm:px-10 text-center">
+      <p class="text-base leading-[2] sm:text-5xl sm:leading-[1.4] font-black text-white/95">
+        <span id="stmt-part1">تصوير سينمائي وإنتاج بصري يخلّي الناس</span>
+        <span class="inline-flex align-middle mx-1 -translate-y-0.5 w-[1.9em] h-[1.15em] sm:w-20 sm:h-11 rounded-full overflow-hidden border border-[#ff5e1a]/70 shadow-lg">
+          <img id="stmt-pill1" src="images/ig/Ckd9oyeMaUt_01.jpg" alt="حفل زفاف" class="w-full h-full object-cover object-top" />
+        </span>
+        <span id="stmt-highlight" class="font-serif-italic text-[#ff5e1a] font-normal">توقّف السكرول</span>
+        <span id="stmt-part2">وتعيش اللحظة</span>
+        <span class="inline-flex align-middle mx-1 -translate-y-0.5 w-[1.9em] h-[1.15em] sm:w-20 sm:h-11 rounded-full overflow-hidden border border-white/25 shadow-lg">
+          <img id="stmt-pill2" src="images/ig/Df3g1opiBPI_01.jpg" alt="بورتريه فني" class="w-full h-full object-cover object-top" />
+        </span>
+        <span id="stmt-part3">من أول كادر.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 2: THE ARCHIVE (Sticky Scroll-Driven 3D Curved Carousel)
+       ========================================================= -->
+  <section id="archive" class="relative z-10 h-[130vh] border-t border-white/10 bg-[#090909] overflow-clip">
+    <div class="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-center pt-16 pb-4">
+      <div class="max-w-7xl mx-auto w-full px-6 sm:px-10">
+        <div class="flex items-end justify-between mb-2">
+          <div>
+            <h2 class="text-3xl sm:text-5xl tracking-tight text-white">
+              <span id="arc-h-main" class="font-display">THE</span> <span id="arc-h-accent" class="font-serif-italic text-[#ff5e1a] font-normal">Archive</span>
+            </h2>
+            <p id="arc-subtitle" class="text-xs sm:text-sm text-[#9e978e] mt-1 hidden sm:block">كل حركة سكرول تقلّب الأرشيف — واضغط على الكادر لفتح الألبوم والفيديو</p>
+          </div>
+          <div class="flex items-center gap-4">
+            <span id="archive-counter" class="font-mono text-base sm:text-xl font-bold text-[#ff5e1a] whitespace-nowrap" dir="ltr">01 / 08</span>
+            <div class="flex gap-2">
+              <button id="arc-prev" class="w-10 h-10 rounded-full border border-white/20 hover:border-[#ff5e1a] hover:text-[#ff5e1a] flex items-center justify-center transition-colors">→</button>
+              <button id="arc-next" class="w-10 h-10 rounded-full border border-white/20 hover:border-[#ff5e1a] hover:text-[#ff5e1a] flex items-center justify-center transition-colors">←</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="archive-stage relative w-full h-[clamp(180px,30vh,320px)] my-1 overflow-visible" id="archive-stage"></div>
+
+        <div class="text-center mt-1">
+          <p id="arc-active-cat" class="text-[10px] font-bold text-[#ff5e1a] uppercase tracking-wider"></p>
+          <h3 id="arc-active-title" class="text-base sm:text-2xl font-extrabold text-white mt-1 mb-1.5 leading-tight"></h3>
+          <div id="arc-filter-pills" class="flex flex-wrap items-center justify-center gap-1"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 3: ONE EYE. EVERY ROOM.
+       ========================================================= -->
+  <section id="services" class="relative z-10 min-h-screen border-t border-white/10 bg-[#070707] py-12 sm:py-20">
+    <div class="w-full">
+      <div class="max-w-7xl mx-auto w-full px-6 sm:px-10">
+        <div class="flex flex-wrap items-end justify-between gap-x-3 gap-y-1 mb-4 sm:mb-7">
+          <h2 class="text-2xl sm:text-6xl text-white leading-tight sm:leading-none text-right" dir="ltr">
+            <span id="srv-h-main" class="font-display">ONE EYE.</span> <span id="srv-h-accent" class="font-serif-italic text-[#ff5e1a] font-normal">Every room.</span>
+          </h2>
+          <p id="srv-subtitle" class="text-[11px] sm:text-xs text-[#9e978e]">عدسة واحدة. لكل لحظة.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-10 items-start md:items-center">
+          <div id="rooms-list" class="md:col-span-7 divide-y divide-white/10 border-y border-white/10"></div>
+
+          <div class="md:col-span-5">
+            <div id="room-preview-box" class="relative aspect-[16/10] sm:aspect-[4/3] rounded-[6px] overflow-hidden bg-[#121110] shadow-[0_28px_70px_rgba(0,0,0,0.8)] cursor-pointer group">
+              <img id="room-preview-img" src="images/ig/Ckd9oyeMaUt_01.jpg" alt="معاينة التخصص" class="w-full h-full object-cover object-top transition-[transform,opacity] duration-500 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 right-4 left-4 flex items-end justify-between">
+                <div>
+                  <p id="room-preview-code" class="text-[11px] font-mono text-[#ff5e1a] font-bold">01</p>
+                  <h3 id="room-preview-title" class="text-lg sm:text-xl font-extrabold text-white"></h3>
+                </div>
+                <span class="bg-[#ff5e1a] text-black text-[11px] font-bold px-3.5 py-1.5 rounded-full">افتح الألبوم ←</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 3.5: PACKAGES & PRICING
+       ========================================================= -->
+  <section id="packages" class="relative z-10 py-16 sm:py-20 border-t border-white/10 bg-[#0c0b0a]">
+    <div class="max-w-5xl mx-auto px-6 sm:px-10">
+      <div class="mb-8 sm:mb-10">
+        <p id="pkg-eyebrow" class="text-[11px] font-bold tracking-[0.22em] uppercase text-[#ff5e1a] mb-2" dir="rtl">باقات التصوير</p>
+        <h2 class="text-3xl sm:text-5xl text-white text-right" dir="ltr">
+          <span id="pkg-h-main" class="font-display">PACKAGES &amp;</span> <span id="pkg-h-accent" class="font-serif-italic text-[#ff5e1a] font-normal">pricing.</span>
+        </h2>
+        <p id="pkg-subtitle" class="text-[11px] sm:text-sm text-[#9e978e] mt-2">اختار الباقة المناسبة ليك — وكل باقة نقدر نظبطها على مقاسك.</p>
+      </div>
+
+      <div id="packages-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 items-stretch" data-reveal></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 4: PICK A PRINT. (2 Staggered Polaroid Rows -> Single Video on Click)
+       ========================================================= -->
+  <section id="prints" class="relative z-10 h-[130vh] border-t border-white/10 bg-[#0a0a0a] overflow-clip">
+    <div class="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-center pt-16 pb-8">
+      <div class="max-w-7xl mx-auto w-full px-6 sm:px-10 flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4 sm:mb-6">
+        <h2 class="text-4xl sm:text-6xl text-white leading-none text-right" dir="ltr">
+          <span id="prn-h-main" class="font-display">PICK A</span> <span id="prn-h-accent" class="font-serif-italic text-[#ff5e1a] font-normal">print.</span>
+        </h2>
+        <p id="prn-subtitle" class="text-xs sm:text-sm text-[#9e978e]">انزل لتنظيم الصور — واضغط على أي صورة لتشغيل الفيديو الخاص بها</p>
+      </div>
+
+      <div id="polaroid-collage" class="relative w-full max-w-6xl mx-auto h-[420px] sm:h-[480px]"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 5: RAW IS JUST THE START.
+       ========================================================= -->
+  <section id="raw-edit" class="relative z-10 py-20 sm:py-28 border-t border-white/10 bg-[#070707]">
+    <div class="max-w-5xl mx-auto px-6 sm:px-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <h2 class="text-4xl sm:text-6xl text-white text-right" dir="ltr">
+          <span id="raw-h-main" class="font-display">RAW IS JUST</span> <span id="raw-h-accent" class="font-serif-italic text-[#ff5e1a] font-normal">the start.</span>
+        </h2>
+        <div class="flex flex-wrap gap-2" id="ba-pills"></div>
+      </div>
+
+      <div id="ba-box" class="ba-box aspect-video w-full rounded-[4px] border border-white/15 shadow-2xl cursor-ew-resize">
+        <img id="ba-after" src="images/ig/DgDylgqDs6A_01.jpg" alt="بعد التعديل" class="absolute inset-0 w-full h-full object-cover object-top pointer-events-none" />
+        <div id="ba-raw-wrap" class="absolute inset-0 overflow-hidden pointer-events-none" style="width: 50%;">
+          <img id="ba-before" src="images/ig/DgDylgqDs6A_01.jpg" alt="RAW الأصلي" class="ba-raw absolute inset-0 w-full h-full object-cover object-top max-w-none" />
+        </div>
+        <div id="ba-divider" class="absolute top-0 bottom-0 w-0.5 bg-[#ff5e1a] pointer-events-none" style="left: 50%;">
+          <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#ff5e1a] text-black font-black flex items-center justify-center shadow-lg text-xs">⇄</div>
+        </div>
+        <span id="raw-badge-before" class="absolute top-4 left-4 bg-black/75 text-[#ff5e1a] text-[11px] font-bold px-3 py-1 rounded-[2px] pointer-events-none">RAW</span>
+        <span id="raw-badge-after" class="absolute top-4 right-4 bg-[#ff5e1a] text-black text-[11px] font-bold px-3 py-1 rounded-[2px] pointer-events-none">FINAL GRADE</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 5.2: REELS & CINEMA
+       ========================================================= -->
+  <section id="reels" class="relative z-10 py-20 sm:py-24 border-t border-white/10 bg-[#090909]">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <p id="reels-eyebrow" class="text-[11px] font-bold tracking-[0.22em] uppercase text-[#ff5e1a] mb-2">INSTAGRAM REELS</p>
+          <h2 class="text-4xl sm:text-6xl text-white text-right" dir="ltr">
+            <span id="reels-h-main" class="font-display">REELS &amp;</span> <span id="reels-h-accent" class="font-serif-italic text-[#ff5e1a] font-normal">cinema.</span>
+          </h2>
+          <p id="reels-subtitle" class="text-xs sm:text-sm text-[#9e978e] mt-2">أحدث الفيديوهات من صفحة الإنستجرام — اضغط على أي ريلز لتشغيله بجودة عالية</p>
+        </div>
+        <div id="reels-filters" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="reels-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5 sm:gap-4"></div>
+
+      <div class="text-center mt-8">
+        <button id="reels-toggle-all" class="hidden border border-[#ff5e1a]/60 hover:bg-[#ff5e1a] hover:text-black text-[#ff5e1a] text-xs font-bold px-6 py-2.5 rounded-[3px] transition-colors">
+          عرض كل الفيديوهات
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 5.5: PHOTOGRAPHER FEATURE
+       ========================================================= -->
+  <section id="photographer-feature" class="relative z-10 min-h-[85vh] py-20 sm:py-28 border-t border-white/10 bg-[#070707] overflow-hidden flex flex-col justify-between">
+    <div class="absolute inset-0 z-0 pointer-events-none">
+      <img id="ph-img" src="images/img_07.jpg" alt="محمد رمضان" class="w-full h-full object-cover object-top" style="filter: grayscale(78%) contrast(1.18) brightness(0.55) sepia(24%);" />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#070707] via-[#070707]/55 to-[#070707]/85"></div>
+      <div class="absolute inset-0 bg-[#ff5e1a]/10 mix-blend-color"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-6 sm:px-10 my-auto">
+      <p id="ph-eyebrow" class="text-[11px] font-bold tracking-[0.24em] uppercase text-[#ff5e1a] mb-3">MOHAMED RAMDAN PH PRESENTS</p>
+      <h2 class="text-4xl sm:text-6xl lg:text-7xl font-black leading-[1.02] text-white max-w-4xl mb-14">
+        <span id="ph-line1">مش بس بنصوّر المكان.</span><br />
+        <span id="ph-accent" class="font-serif-italic text-[#ff5e1a] font-normal">إحنا بنملاه حياة.</span>
+      </h2>
+
+      <div id="ph-pillars" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 border-t border-white/15 pt-8"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 6: FROM IDEA TO IMPACT + MARQUEE
+       ========================================================= -->
+  <section id="process-section" class="relative z-10 py-20 border-t border-white/10 bg-[#090909] overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 mb-14">
+      <h2 class="text-4xl sm:text-6xl mb-10 text-white text-right" dir="ltr">
+        <span id="proc-h-main" class="font-display">FROM IDEA</span> <span id="proc-h-accent" class="font-serif-italic text-[#ff5e1a] font-normal">to impact.</span>
+      </h2>
+      <div id="proc-steps" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+    </div>
+
+    <div id="marquee-bar" class="border-y border-white/10 py-5 bg-[#070707] overflow-hidden" dir="ltr">
+      <div id="marquee-track" class="marquee-track font-display text-3xl sm:text-5xl tracking-wider text-[#ff5e1a]/75 uppercase"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 7: BOOKING + GIANT FOOTER
+       ========================================================= -->
+  <section id="booking" class="relative z-10 pt-24 pb-8 bg-[#070707]">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-20">
+      <div class="lg:col-span-5">
+        <h2 class="text-5xl sm:text-7xl leading-[0.95] mb-5 text-white text-right" dir="ltr">
+          <span class="font-display"><span id="book-h1">LET'S CREATE</span><br /><span id="book-h2">SOMETHING</span></span><br /><span id="book-accent" class="font-serif-italic text-[#ff5e1a] font-normal">that moves.</span>
+        </h2>
+        <p id="book-desc" class="text-xs sm:text-sm text-[#9e978e] leading-relaxed mb-6">
+          احجز جلسة التصوير أو تغطية الفرح مع محمد رمضان. اكتب تفاصيل يومك وهنرد عليك بكل التفاصيل.
+        </p>
+        <div class="flex flex-wrap items-center gap-5">
+          <a id="book-ig-link" href="https://www.instagram.com/mohamedramdan.ph" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold text-[#ff5e1a] hover:underline" dir="ltr">
+            @mohamedramdan.ph &#8599;&#xFE0E;
+          </a>
+          <a id="book-wa-link" href="https://wa.me/201147134777" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-[#ff5e1a] transition-colors" dir="ltr">
+            WhatsApp +20 11 47134777 &#8599;&#xFE0E;
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-[#11100f] border border-white/10 rounded-[8px] p-6 sm:p-8 shadow-2xl">
+        <form id="booking-form" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input id="booking-name" type="text" required aria-label="الاسم أو أسماء العروسين" placeholder="الاسم / أسماء العروسين" class="editorial-input" />
+            <input id="booking-phone" type="tel" required aria-label="رقم الواتساب" placeholder="رقم الواتساب" class="editorial-input" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input id="booking-date" type="date" required aria-label="تاريخ المناسبة" class="editorial-input" />
+            <select id="booking-type" aria-label="نوع التصوير" class="editorial-input"></select>
+          </div>
+          <div id="booking-package-wrap" class="hidden">
+            <div class="flex items-center justify-between gap-3 bg-[#ff5e1a]/10 border border-[#ff5e1a]/40 rounded-[4px] px-4 py-3">
+              <div class="min-w-0">
+                <p class="text-[10px] text-[#9e978e] mb-0.5">الباقة المختارة</p>
+                <p id="booking-package-name" class="text-sm font-extrabold text-[#ff5e1a] truncate"></p>
+              </div>
+              <button type="button" id="booking-package-clear" class="text-[11px] text-[#9e978e] hover:text-white shrink-0 border border-white/15 rounded-full px-3 py-1">تغيير الباقة</button>
+            </div>
+          </div>
+          <textarea id="booking-notes" rows="3" aria-label="المكان وتفاصيل المناسبة" placeholder="المكان وتفاصيل المناسبة..." class="editorial-input"></textarea>
+          <button id="book-submit-btn" type="submit" class="btn-orange px-8 py-3.5 text-xs rounded-full inline-flex items-center justify-center gap-2">
+            إرسال عبر واتساب ←
+          </button>
+        </form>
+        <div id="booking-success" class="hidden text-center py-8">
+          <p id="book-succ-title" class="text-2xl font-bold text-[#ff5e1a] mb-2">✓ جاهز للإرسال على الواتساب</p>
+          <p id="book-succ-desc" class="text-xs text-[#9e978e] mb-5">تم تجهيز بيانات حجزك — لو ما فتحش واتساب تلقائياً اضغط الزر بالأسفل.</p>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <a id="booking-wa-link" href="https://wa.me/201147134777" target="_blank" rel="noopener noreferrer" class="btn-orange text-xs px-6 py-2.5 rounded-full">
+              فتح واتساب الآن &#8599;&#xFE0E;
+            </a>
+            <button id="booking-reset" class="border border-white/20 text-xs px-5 py-2.5 rounded-full hover:border-[#ff5e1a] transition-colors">طلب جديد</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-full overflow-hidden border-t border-white/10 pt-10 pb-2 text-center select-none px-2">
+      <p id="ftr-script" class="font-serif-italic hero-lockup-script text-4xl sm:text-6xl lg:text-7xl text-[#ff5e1a]">Mohamed Ramdan</p>
+      <div id="ftr-display" class="font-display text-[17vw] sm:text-[13.5vw] leading-[0.82] tracking-tight text-white uppercase">
+        VISUALS
+      </div>
+      <div class="mt-6 pt-4 border-t border-white/5 max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#8a847c]">
+        <span id="ftr-copy">© 2026 Mohamed Ramdan Visuals — جميع الحقوق محفوظة</span>
+        <a href="/admin" class="hover:text-[#ff5e1a] transition-colors">لوحة تحكم الموقع ⚙</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ALBUM & VIDEO LIGHTBOX MODAL
+       ========================================================= -->
+  <div id="album-modal" class="hidden fixed inset-0 z-50 bg-black/92 backdrop-blur-lg flex items-center justify-center p-4 sm:p-6">
+    <div class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-[#11100f] border border-[#ff5e1a]/40 rounded-[4px] shadow-2xl">
+      <div class="flex items-center justify-between gap-4 px-6 py-4 border-b border-white/10">
+        <div>
+          <p id="alb-sub" class="text-[11px] text-[#ff5e1a] font-bold"></p>
+          <h3 id="alb-title" class="text-xl sm:text-2xl font-extrabold text-white"></h3>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button id="alb-play-vid" class="btn-orange text-[11px] px-4 py-2 rounded-[3px]">الصورة التالية ←</button>
+          <button id="close-album" class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-[#9e978e] hover:text-[#ff5e1a]">✕</button>
+        </div>
+      </div>
+      <div class="p-5 sm:p-7 space-y-5">
+        <div class="relative aspect-video bg-black rounded-[3px] overflow-hidden border border-white/10">
+          <img id="alb-main-img" src="images/ig/Ckd9oyeMaUt_01.jpg" alt="صورة" class="w-full h-full object-contain ken-burns" />
+          <video id="alb-main-vid" controls playsinline class="hidden w-full h-full object-contain"></video>
+        </div>
+        <div id="alb-thumbs" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+      </div>
+    </div>
+  </div>
+
+  </main>
+
+  <script src="js/supabase-config.js?v=1"></script>
+  <script src="js/content-client.js?v=1"></script>
+  <script src="js/util.js?v=4"></script>
+  <script src="js/app.js?v=27"></script>
+</body>
+</html>

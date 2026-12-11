@@ -1,0 +1,265 @@
+:root {
+      --bg-void: #070707;
+      --bg-panel: #11100f;
+      --orange: #ff5e1a;
+      --orange-soft: #ff7b3b;
+      --cream: #f4f1ea;
+      --muted: #8a847c;
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-void);
+      color: var(--cream);
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+    body {
+      background: var(--bg-void);
+      color: var(--cream);
+      overflow-x: hidden;
+      max-width: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-display {
+      font-family: 'Anton', 'Cairo', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    .font-serif-italic {
+      font-family: 'Cormorant Garamond', 'Amiri', Georgia, serif;
+      font-style: italic;
+    }
+
+    .hero-lockup-script {
+      margin-bottom: -0.28em;
+      position: relative;
+      z-index: 2;
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Film Grain */
+    .grain-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.04;
+      background-image: radial-gradient(rgba(255,255,255,0.5) 0.5px, transparent 0.5px);
+      background-size: 3px 3px;
+    }
+
+    /* Orange CTA */
+    .btn-orange {
+      background: var(--orange);
+      color: #070707;
+      font-weight: 800;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 4px 24px rgba(255, 94, 26, 0.35);
+    }
+    .btn-orange:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+      box-shadow: 0 8px 34px rgba(255, 94, 26, 0.55);
+    }
+
+    /* 3D Curved Archive Stage */
+    .archive-stage {
+      perspective: 900px;
+    }
+    .archive-arc-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease;
+      will-change: transform, opacity;
+    }
+
+    /* Scattered Polaroid Collage */
+    .polaroid-scatter {
+      background: #f4f1ea;
+      color: #141210;
+      padding: 8px 8px 24px 8px;
+      border-radius: 2px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.82);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, z-index 0s;
+    }
+    .polaroid-scatter:hover {
+      transform: translate(-50%, -50%) rotate(0deg) scale(1.14) !important;
+      box-shadow: 0 32px 70px rgba(255, 94, 26, 0.38);
+      z-index: 60 !important;
+    }
+
+    /* Editorial Minimal Form Inputs */
+    .editorial-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      padding: 12px 14px;
+      font-size: 12px;
+      border-radius: 4px;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .editorial-input:focus {
+      border-color: var(--orange);
+      background: rgba(255, 94, 26, 0.04);
+    }
+
+    /* القوائم المنسدلة (select) بألوان الموقع الغامقة */
+    select.editorial-input {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: #14120f;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%23ff5e1a' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 14px center;
+      background-size: 11px;
+      padding-left: 34px;
+      color: #f4f1ea;
+      cursor: pointer;
+    }
+    select.editorial-input option,
+    select.editorial-input optgroup {
+      background-color: #14120f;
+      color: #f4f1ea;
+    }
+    select.editorial-input option:checked,
+    select.editorial-input option:hover {
+      background-color: #ff5e1a;
+      color: #070707;
+    }
+
+    /* Before/After Slider */
+    .ba-box {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+    }
+    .ba-raw {
+      filter: saturate(0.25) contrast(0.76) brightness(0.86);
+    }
+
+    /* Marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 22s linear infinite;
+    }
+
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate(0,0); }
+      100% { transform: scale(1.08) translate(1%,-1%); }
+    }
+    .ken-burns { animation: kenBurns 7s ease-in-out infinite alternate; }
+
+    /* Admin: highlight the editor card when opened */
+    @keyframes pulseHighlight {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 94, 26, 0); }
+      50% { box-shadow: 0 0 0 6px rgba(255, 94, 26, 0.25); }
+    }
+
+    /* Reveal on scroll (fade + rise) */
+    [data-reveal] > * {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    [data-reveal].is-visible > * {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* staggered delay for each card */
+    [data-reveal].is-visible > *:nth-child(1) { transition-delay: 0.05s; }
+    [data-reveal].is-visible > *:nth-child(2) { transition-delay: 0.18s; }
+    [data-reveal].is-visible > *:nth-child(3) { transition-delay: 0.31s; }
+    [data-reveal].is-visible > *:nth-child(4) { transition-delay: 0.44s; }
+    [data-reveal].is-visible > *:nth-child(5) { transition-delay: 0.57s; }
+
+    /* Package card micro-interactions */
+    .pkg-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+    .pkg-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55);
+    }
+    .pkg-card .pkg-num {
+      transition: transform 0.35s ease, background-color 0.3s ease;
+    }
+    .pkg-card:hover .pkg-num {
+      transform: rotate(-8deg) scale(1.08);
+    }
+    .pkg-card .pkg-cta {
+      transition: transform 0.25s ease, filter 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+    .pkg-card:hover .pkg-cta {
+      transform: translateY(-2px);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [data-reveal] > *, .marquee-track, .ken-burns { transition: none !important; animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #070707; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 94, 26, 0.45); border-radius: 3px; }
+
+    /* =========================================================
+       MOBILE (≤ 767px) — نفس حركة السكرول، بس بمسافة أقصر وشاشة مليانة
+       الشاشة اللاصقة الداخلية كانت h-screen والقسم 160vh/130vh،
+       فكان بيطلع شريط أسود كبير على الموبايل. هنا بنخلي الشاشة الداخلية
+       قد الفيو بالظبط (والصورة بتغطيها) وبنقص مسافة السكرول.
+       الديسكتوب زي ما هو — كل ده جوه ميديا كويري.
+       ========================================================= */
+    @media (max-width: 767px) {
+      /* overflow-x: hidden على html/body بيكسر position: sticky،
+         فالشاشة الداخلية كانت بتتحرك مع الصفحة وبتسيب شريط أسود.
+         clip مش بيعمل scroll container، فالـ sticky بيشتغل عادي. */
+      html,
+      body {
+        overflow-x: clip;
+      }
+
+      /* الشاشة الداخلية = قد الفيو بالظبط (dvh عشان شريط المتصفح) */
+      #hero > div,
+      #archive > div,
+      #prints > div {
+        height: 100vh;
+        height: 100dvh;
+      }
+
+      /* مسافة سكرول أقصر للحركة: 130dvh بدل 160vh (هيرو) و130vh (أرشيف/برنتس) */
+      #hero,
+      #archive,
+      #prints {
+        height: 130vh;
+        height: 130dvh;
+      }
+
+      /* الصورة تغطي الشاشة كلها في كل نقطة من السكرول */
+      #hero-photo-stage,
+      #hero-photo-stage > div {
+        height: 100%;
+      }
+      #hero-bg-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+      }
+
+      /* الخدمات: مفيش داعي لارتفاع شاشة كاملة لمحتوى أقصر */
+      #services { min-height: 0; }
+    }
