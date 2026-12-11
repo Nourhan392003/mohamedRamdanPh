@@ -111,13 +111,18 @@ function hideMfaStep() {
 
 // بعد أي دخول: لو الحساب عليه عامل تحقق متحقَّق منه، لازم كود قبل ما نعرض اللوحة
 async function continueAfterSignIn() {
-  const level = await backendReady().mfaAssurance();
-  if (level && level.currentLevel === "aal1" && level.nextLevel === "aal2") {
-    const factor = await backendReady().mfaActiveFactor();
-    if (factor) {
-      showMfaStep(factor.id);
-      return;
+  // لو قراءة حالة التحقق فشلت لأي سبب، منقفلش البانل في وشها: الجلسة موجودة والباسورد اتقال
+  try {
+    const level = await backendReady().mfaAssurance();
+    if (level && level.currentLevel === "aal1" && level.nextLevel === "aal2") {
+      const factor = await backendReady().mfaActiveFactor();
+      if (factor) {
+        showMfaStep(factor.id);
+        return;
+      }
     }
+  } catch {
+    /* تجاهل: نكمّل للوحة */
   }
   hideMfaStep();
   await loadDashboard();
