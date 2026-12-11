@@ -24,3 +24,7 @@
 
 /admin.html
   Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.cdninstagram.com https://*.fbcdn.net https://aocscpfdbnzwynlfcvzn.supabase.co; media-src 'self' data: blob: https://aocscpfdbnzwynlfcvzn.supabase.co; connect-src 'self' https://aocscpfdbnzwynlfcvzn.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com; frame-src https://www.instagram.com; upgrade-insecure-requests
+
+# ---------- صفحة 404 ----------
+/404.html
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; frame-src https://www.instagram.com; upgrade-insecure-requests

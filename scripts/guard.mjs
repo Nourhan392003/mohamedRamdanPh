@@ -43,7 +43,7 @@ for (const file of jsonFiles) {
 }
 
 // 3) ملفات الصفحات لازم تشير لملفات موجودة
-for (const page of ["index.html", "admin.html"]) {
+for (const page of ["index.html", "admin.html", "404.html"]) {
   const html = readFileSync(join(ROOT, page), "utf8");
   const refs = [...html.matchAll(/(?:src|href)="([^"#:?]+)(?:\?[^"]*)?"/g)]
     .map((m) => m[1])

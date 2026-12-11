@@ -75,3 +75,10 @@ test("رؤوس الأمان على Cloudflare موجودة", () => {
   assert.match(headers, /X-Frame-Options: DENY/);
   assert.match(headers, /frame-ancestors 'none'/);
 });
+
+test("صفحة 404 موجودة وبتشير للرئيسية", () => {
+  const html = read("404.html");
+  assert.match(html, /<title>[^<]*404|مش موجودة/);
+  assert.match(html, /href="\/"/);
+  assert.match(html, /noindex/);
+});
