@@ -90,9 +90,30 @@
     parts.push(`alt="${esc(opts.alt ?? "")}"`);
     if (opts.cls) parts.push(`class="${esc(opts.cls)}"`);
     if (opts.lazy) parts.push('loading="lazy"');
+    parts.push('decoding="async"');
     if (opts.attrs) parts.push(String(opts.attrs));
     return `<img ${parts.join(" ")} />`;
   }
+
+  /* =========================================================
+     البلور في الهيدر بيخلّي المتصفح يعيد رسم اللي وراه كل فريم،
+     وده من أكبر أسباب التقطيع وقت السكرول على الموبايل.
+     بنشيله وقت السكرول بس، وبيرجع زي ما هو أول ما السكرول يقف.
+     ========================================================= */
+  let scrollIdleTimer = null;
+  let scrolling = false;
+  function markScrolling() {
+    if (!scrolling) {
+      scrolling = true;
+      document.documentElement.classList.add("is-scrolling");
+    }
+    clearTimeout(scrollIdleTimer);
+    scrollIdleTimer = setTimeout(() => {
+      scrolling = false;
+      document.documentElement.classList.remove("is-scrolling");
+    }, 160);
+  }
+  window.addEventListener("scroll", markScrolling, { passive: true });
 
   global.MRUtil = { esc, isSafeHref, parseInstagramUrl, variantsFor, srcsetFor, setImgEl, imgTag };
 })(window);
