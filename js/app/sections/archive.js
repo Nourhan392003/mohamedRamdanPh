@@ -56,6 +56,18 @@ export function initArchive(ctx) {
     positionArchiveCards(arcFloat);
   }
 
+  // قياس القسم مرة واحدة (بعد بناء الكروت وعلى أي resize) بدل getBoundingClientRect كل فريم
+  let archiveTop = 0;
+  let archiveH = 0;
+  let maxArcScroll = 1;
+  let lastFloat = -1;
+  function measureArchive() {
+    if (!archiveSection) return;
+    archiveTop = window.scrollY + archiveSection.getBoundingClientRect().top;
+    archiveH = archiveSection.offsetHeight;
+    maxArcScroll = Math.max(1, archiveH - window.innerHeight);
+  }
+
   let lastPillsIdx = -1;
   function renderArchivePills() {
     arcFilterPills.innerHTML = "";
@@ -83,6 +95,7 @@ export function initArchive(ctx) {
     // أعِد بناء الأزرار فقط عند تغيّر الفهرس الفعلي (وليس كل فريم سكرول)
     if (idxChanged || lastPillsIdx !== arcIdx) renderArchivePills();
 
+    let activeChanged = false;
     arcCardEls.forEach((card, idx) => {
       const offset = idx - floatPos;
       const absOff = Math.abs(offset);
@@ -101,10 +114,16 @@ export function initArchive(ctx) {
 
       card.style.transform = `translate3d(${tx}px, 0px, ${tz}px) rotateY(${ry}deg) scale(${sc})`;
       card.style.opacity = op;
-      card.style.zIndex = isActive ? 40 : Math.round(30 - absOff * 5);
-      card.style.borderColor = isActive ? "#ff5e1a" : "rgba(255,255,255,0.12)";
-      if (card._cap) card._cap.style.opacity = isActive ? "1" : "0.25";
-      if (card._badge) card._badge.style.opacity = isActive ? "1" : "0.4";
+      // الحاجات اللي بتتغيّر بس لما الكارت النشط يتغيّر (بوردر/ترتيب/كابشن) — مش كل فريم
+      const nowActive = isActive;
+      if (card._wasActive !== nowActive) {
+        card._wasActive = nowActive;
+        activeChanged = true;
+        card.style.zIndex = nowActive ? 40 : Math.round(30 - absOff * 5);
+        card.style.borderColor = nowActive ? "#ff5e1a" : "rgba(255,255,255,0.12)";
+        if (card._cap) card._cap.style.opacity = nowActive ? "1" : "0.25";
+        if (card._badge) card._badge.style.opacity = nowActive ? "1" : "0.4";
+      }
     });
   }
 
@@ -118,10 +137,14 @@ export function initArchive(ctx) {
 
   onScrollFrame(() => {
     if (!ITEMS.length || archiveSection.classList.contains("hidden")) return;
-    const rect = archiveSection.getBoundingClientRect();
-    const maxArcScroll = Math.max(1, archiveSection.offsetHeight - window.innerHeight);
-    const scrolledInArc = Math.min(maxArcScroll, Math.max(0, -rect.top));
-    arcFloat = (scrolledInArc / maxArcScroll) * Math.max(0, ITEMS.length - 1);
+    const y = window.scrollY;
+    // القسم بره الشاشة؟ مفيش أي شغل كل فريم
+    if (y + window.innerHeight < archiveTop || y > archiveTop + archiveH) return;
+    const scrolledInArc = Math.min(maxArcScroll, Math.max(0, y - archiveTop));
+    const f = (scrolledInArc / maxArcScroll) * Math.max(0, ITEMS.length - 1);
+    if (Math.abs(f - lastFloat) < 0.0008) return; // مفيش حركة تستاهل الكتابة
+    lastFloat = f;
+    arcFloat = f;
     positionArchiveCards(arcFloat);
   });
 
@@ -132,7 +155,9 @@ export function initArchive(ctx) {
     debounce(() => {
       buildArchiveCards();
       renderArchivePills();
+      measureArchive();
     }, 180)
   );
+  measureArchive();
   return { buildArchiveCards, renderArchivePills };
 }
