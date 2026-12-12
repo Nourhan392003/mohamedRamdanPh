@@ -1,6 +1,6 @@
 /* rooms */
 export function initRooms(ctx) {
-  const { ITEMS, esc, onScrollFrame, setImg, openAlbum } = ctx;
+  const { ITEMS, esc, debounce, onScrollFrame, setImg, openAlbum } = ctx;
   // =========================================================
   // 3. ONE EYE. EVERY ROOM.
   // =========================================================
@@ -66,24 +66,39 @@ export function initRooms(ctx) {
       roomRowEls.push(btn);
     });
     setActiveRoom(activeRoomIdx);
+    measureRooms();
   }
 
   roomPreviewBox.addEventListener("click", () => openAlbum(activeRoomIdx));
 
+  // مراكز الصفوف بتتحسب مرة واحدة (بعد الرسم وعلى أي resize) بدل getBoundingClientRect كل فريم
+  let servicesTop = 0;
+  let servicesH = 0;
+  const rowMids = [];
+  function measureRooms() {
+    if (!servicesSection) return;
+    servicesTop = window.scrollY + servicesSection.getBoundingClientRect().top;
+    servicesH = servicesSection.offsetHeight;
+    rowMids.length = 0;
+    const base = window.scrollY;
+    roomRowEls.forEach((row) => {
+      const r = row.getBoundingClientRect();
+      rowMids.push(base + r.top + r.height / 2);
+    });
+  }
+
   onScrollFrame(() => {
     if (roomManualLock || !ITEMS.length || servicesSection.classList.contains("hidden")) return;
-    const rect = servicesSection.getBoundingClientRect();
+    const y = window.scrollY;
     const vh = window.innerHeight;
     // فعّل القسم فقط لما يكون ظاهراً (داخل/قرب الشاشة)
-    if (rect.bottom < 0 || rect.top > vh) return;
+    if (y + vh < servicesTop || y > servicesTop + servicesH) return;
     // اختر الصف الأقرب لخط المنتصف في الشاشة — الصورة والصف بيتغيّروا معاً
-    const focusLine = vh * 0.5;
+    const focusLine = y + vh * 0.5;
     let closest = 0;
     let bestDist = Infinity;
-    for (let i = 0; i < roomRowEls.length; i++) {
-      const r = roomRowEls[i].getBoundingClientRect();
-      const mid = (r.top + r.bottom) / 2;
-      const dist = Math.abs(mid - focusLine);
+    for (let i = 0; i < rowMids.length; i++) {
+      const dist = Math.abs(rowMids[i] - focusLine);
       if (dist < bestDist) {
         bestDist = dist;
         closest = i;
@@ -91,5 +106,7 @@ export function initRooms(ctx) {
     }
     if (closest !== activeRoomIdx) setActiveRoom(closest);
   });
+  window.addEventListener("resize", debounce(() => measureRooms(), 180));
+  measureRooms();
   return { renderRooms };
 }
