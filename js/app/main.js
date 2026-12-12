@@ -1,16 +1,16 @@
 /* نقطة تشغيل صفحة الموقع — بتربط الوحدات ببعضها وبنفس ترتيب التشغيل القديم */
-import * as helpers from "./helpers.js";
-import * as data from "./data.js";
-import { initConfig } from "./sections/config.js";
-import { initReveal } from "./sections/reveal.js";
-import { initHero } from "./sections/hero.js";
-import { initArchive } from "./sections/archive.js";
-import { initRooms } from "./sections/rooms.js";
-import { initPrints } from "./sections/prints.js";
-import { initBeforeAfter } from "./sections/beforeafter.js";
-import { initModal } from "./sections/modal.js";
-import { initReels } from "./sections/reels.js";
-import { initBooking } from "./sections/booking.js";
+import * as helpers from "./helpers.js?v=2";
+import * as data from "./data.js?v=2";
+import { initConfig } from "./sections/config.js?v=2";
+import { initReveal } from "./sections/reveal.js?v=2";
+import { initHero } from "./sections/hero.js?v=2";
+import { initArchive } from "./sections/archive.js?v=2";
+import { initRooms } from "./sections/rooms.js?v=2";
+import { initPrints } from "./sections/prints.js?v=2";
+import { initBeforeAfter } from "./sections/beforeafter.js?v=2";
+import { initModal } from "./sections/modal.js?v=2";
+import { initReels } from "./sections/reels.js?v=2";
+import { initBooking } from "./sections/booking.js?v=2";
 
 // مفيش محتوى؟ نوقف هنا زي السلوك القديم بالظبط (الصفحة تفضل بالـ HTML الثابت)
 const hasContent = await data.loadSiteData();
