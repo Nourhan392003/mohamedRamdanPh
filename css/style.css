@@ -168,6 +168,12 @@
       50% { box-shadow: 0 0 0 6px rgba(255, 94, 26, 0.25); }
     }
 
+    /* الأنيميشن اللانهائي (الشريط المتحرك/الإيكولايزر) بيتوقف وهو بره الشاشة —
+       نفس الشكل بالظبط وقت ما يكون ظاهر، ورسم أقل بكتير بقية الوقت */
+    .anim-offscreen {
+      animation-play-state: paused !important;
+    }
+
     /* الهيدر: البلور بيتشال وقت السكرول بس (شكله ثابت زي ما هو وقت الوقوف) */
     html.is-scrolling header {
       -webkit-backdrop-filter: none !important;
