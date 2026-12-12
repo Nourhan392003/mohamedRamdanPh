@@ -11,10 +11,22 @@ export function initHero(ctx) {
   const heroWordmark = document.getElementById("hero-wordmark");
   const heroCornerTag = document.getElementById("hero-corner-tag");
 
+  // قياس مرة واحدة بدل ما نقرأ offsetHeight كل فريم (القراءة بتجبر المتصفح يعيد الـ layout)
+  let heroMax = 1;
+  let heroH = 0;
+  let lastClipV = -1;
+  function measureHero() {
+    if (!heroSection) return;
+    heroH = heroSection.offsetHeight;
+    heroMax = Math.max(1, heroH - window.innerHeight);
+  }
+
   function updateHeroZoom() {
     if (!heroSection || heroSection.classList.contains("hidden")) return;
-    const heroMax = Math.max(1, heroSection.offsetHeight - window.innerHeight);
-    const p = Math.min(1, Math.max(0, window.scrollY / heroMax));
+    const y = window.scrollY;
+    // الهيرو بعيد عن الشاشة؟ مفيش داعي نكتب أي ستايل كل فريم
+    if (y > heroMax + window.innerHeight) return;
+    const p = Math.min(1, Math.max(0, y / heroMax));
 
     const tA = Math.min(1, p / 0.52);
     const easeA = 1 - Math.pow(1 - tA, 3);
@@ -27,8 +39,13 @@ export function initHero(ctx) {
     const photoScale = 1 - easeA * 0.78;
     const photoTx = easeA * 12;
     const photoTy = easeA * 8;
+    // clip-path مش بيتحرك على الكومبوزيتور، فكل تغيير فيه بيعيد رسم طبقة الشاشة كلها.
+    // بنحدّثه بس لما يتغيّر بشكل ملحوظ (خطوات 0.35%) — نفس الشكل بالظبط، رسم أقل بكتير.
     const clipV = easeA * 22;
-    heroPhotoStage.style.clipPath = `inset(${clipV}% 0% ${clipV}% 0% round ${easeA * 8}px)`;
+    if (Math.abs(clipV - lastClipV) > 0.35 || clipV === 0) {
+      heroPhotoStage.style.clipPath = `inset(${clipV}% 0% ${clipV}% 0% round ${easeA * 8}px)`;
+      lastClipV = clipV;
+    }
     heroPhotoStage.style.transform = `translate3d(${photoTx}%, ${photoTy}%, 0) scale(${photoScale})`;
     // الصورة تفضل ظاهرة لحد ما الكاميرا تاخد مكانها fully — من غير فجوة سودة
     heroPhotoStage.style.opacity = Math.min(1, Math.max(0, (0.62 - p) / 0.14));
@@ -43,6 +60,9 @@ export function initHero(ctx) {
     cameraRearWrap.style.transform = `perspective(1200px) scale(${camScale}) rotateY(${camRotY}deg)`;
   }
 
+  measureHero();
   onScrollFrame(updateHeroZoom);
+  window.addEventListener("resize", measureHero);
+  window.addEventListener("load", measureHero);
   return {};
 }
