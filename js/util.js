@@ -115,5 +115,37 @@
   }
   window.addEventListener("scroll", markScrolling, { passive: true });
 
+  /* =========================================================
+     الأنيميشن اللانهائي (شريط متحرك، إيكولايزر، ken-burns) بيفضل شغال طول
+     الوقت حتى وهو بره الشاشة، وبياكل من كل فريم سكرول. بنوقفه وهو بعيد بس.
+     ========================================================= */
+  function pauseOffscreenAnimations() {
+    if (!("IntersectionObserver" in window) || !document.body) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => entry.target.classList.toggle("anim-offscreen", !entry.isIntersecting));
+      },
+      { rootMargin: "120px" }
+    );
+    const watch = () => {
+      document.querySelectorAll(".marquee-track, .cinema-strip .badge .eq i, .ken-burns").forEach((el) => {
+        if (el.dataset.animWatched) return;
+        el.dataset.animWatched = "1";
+        io.observe(el);
+      });
+    };
+    watch();
+    // كروت الريلز بتتعمل بعد التحميل، فبنعيد الفحص عليهم (وبنبطّل نراقب بعد شوية)
+    const mo = new MutationObserver(() => watch());
+    mo.observe(document.body, { childList: true, subtree: true });
+    setTimeout(() => {
+      watch();
+      mo.disconnect();
+    }, 5000);
+    window.addEventListener("load", watch);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pauseOffscreenAnimations);
+  else pauseOffscreenAnimations();
+
   global.MRUtil = { esc, isSafeHref, parseInstagramUrl, variantsFor, srcsetFor, setImgEl, imgTag };
 })(window);
